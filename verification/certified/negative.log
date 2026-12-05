@@ -1,0 +1,6 @@
+Challenge SHA-256 (LF) 6ef450dba8ad01f6f776b688c9c086b2b4b3786bfe7da418514a899dd4415b8a
+REJECTED strict instead of closed cluster - frozen Challenge.lean changed
+REJECTED stale inventory
+REJECTED extra axiom - forbidden axioms: T {'new_unproved_fact'}
+REJECTED missing report - axiom inventory mismatch: {'T'}
+All four negative controls passed.

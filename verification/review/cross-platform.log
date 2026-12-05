@@ -1,0 +1,5 @@
+Windows files match all 77 Linux build input SHA-256 values.
+Windows and Linux axiom reports agree after newline normalization.
+All 66 proof and root Lean files, the expanded target and dependency locks match the earlier release byte for byte.
+The only changed file among the 77 inputs is scripts/check_bounds.py.
+The two historical manuscript files match the earlier release byte for byte.

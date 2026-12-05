@@ -1,0 +1,915 @@
+{
+  "schema_version": 2,
+  "description": "Manuscript dependencies. Each mapped declaration is reachable from Fivefold.weak_fivefold in the checked project. The edges record the exposition, not a kernel call graph.",
+  "root": "RESULT",
+  "nodes": [
+    {
+      "id": "SETUP",
+      "title": "Frozen geometric statement",
+      "label": "Frozen geometric statement",
+      "kind": "framework",
+      "source": "paper/Front.md",
+      "depends_on": [],
+      "lean_status": "mapped",
+      "lean_support": [
+        "E",
+        "Separated",
+        "RelativelyDense",
+        "Delone",
+        "nearestDistance",
+        "coveringRadius",
+        "cluster",
+        "PointedCongruent",
+        "turn",
+        "HasFivefold",
+        "WeakFivefold"
+      ],
+      "role": "The radius is the supremal distance to X. All clusters are closed and marked. The frame is freely chosen."
+    },
+    {
+      "id": "A1",
+      "title": "Normalization and elementary ring bounds",
+      "label": "Common scale",
+      "kind": "paper",
+      "source": "paper/A.md",
+      "depends_on": [
+        "SETUP"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "off_axis_minimum",
+        "model_of_bad_point",
+        "turn_isometry",
+        "turn_iterate_five",
+        "turn_orbit_injective",
+        "Model.iterate_turn_mem",
+        "Model.ring_side_ge",
+        "Model.ring_radius_ge",
+        "Model.maxUnit_exists"
+      ],
+      "role": "A nearest off-axis point is attained within the closed cluster. The scale d stays explicit in Lean."
+    },
+    {
+      "id": "SPLIT",
+      "title": "Short-edge trichotomy",
+      "label": "Short-edge trichotomy",
+      "kind": "framework",
+      "source": "paper/Front.md",
+      "depends_on": [
+        "A1"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.trichotomy",
+        "branch_equivalence"
+      ],
+      "role": "The common model has no short edges, short steps on both rays, or a unique short partner."
+    },
+    {
+      "id": "A2",
+      "title": "Visibility of the sides of unit rings",
+      "label": "Four nearest sites",
+      "kind": "paper",
+      "source": "paper/A.md",
+      "depends_on": [
+        "A1",
+        "SPLIT"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Delone.four_nearest",
+        "Model.noShort_cover",
+        "ringChord_lt_sqrt_three_halves",
+        "Model.noShort_chord_visible",
+        "Model.noShort_ring_visible",
+        "exists_turn_horizontal_dot_ge"
+      ],
+      "role": "A compact-cell perturbation and four-point centroid estimate make every unit-ring side visible."
+    },
+    {
+      "id": "A3",
+      "title": "Reverse unit contacts are off-axis for sides greater than one",
+      "label": "Reverse contact",
+      "kind": "paper",
+      "source": "paper/A.md",
+      "depends_on": [
+        "A1",
+        "A2"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.axial_image_orbit",
+        "Model.five_force_pole",
+        "Model.five_force_two_rings",
+        "Model.noShort_reverse_off_axis"
+      ],
+      "role": "Five equal distances force a pole and two heights. A side greater than one then excludes an axial return."
+    },
+    {
+      "id": "A4",
+      "title": "The sum of the incident directions selects a low ring",
+      "label": "Incident vector sum",
+      "kind": "paper",
+      "source": "paper/A.md",
+      "depends_on": [
+        "A1",
+        "A2"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.maximal_low_corner"
+      ],
+      "role": "The corner estimate inside maximal_low_corner selects a neighbor in the required hemisphere and bounds the new radii. The existence of this corner comes from A5."
+    },
+    {
+      "id": "A5",
+      "title": "A vertex with two off-axis neighbors",
+      "label": "A usable corner",
+      "kind": "paper",
+      "source": "paper/A.md",
+      "depends_on": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.side_axis_reverse",
+        "Model.no_axial_corner",
+        "Model.maximal_corner"
+      ],
+      "role": "Mutual axial incidence would pair an odd number of vertices. A maximizing pentagon therefore supplies a corner for A4."
+    },
+    {
+      "id": "A6",
+      "title": "Every unit ring has side one in the absence of short edges",
+      "label": "Unit sides",
+      "kind": "paper",
+      "source": "paper/A.md",
+      "depends_on": [
+        "A1",
+        "A2",
+        "A4",
+        "A5"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.maximal_low_corner",
+        "Model.low_shell_orbit",
+        "Model.pentagon_chords",
+        "Model.small_ring_impossible",
+        "Model.noShort_unit_side"
+      ],
+      "role": "The low shell has a single relevant orbit. The two possible chord types exclude a larger side."
+    },
+    {
+      "id": "B1",
+      "title": "Unit contacts and pentagon continuation",
+      "label": "Contact rule",
+      "kind": "paper",
+      "source": "paper/B.md",
+      "depends_on": [
+        "A1"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.contact_height_sq",
+        "Model.contact_iff",
+        "Model.pentNext",
+        "Model.pentNext_turn",
+        "Model.map_pentNext",
+        "Model.contact_extension"
+      ],
+      "role": "Two shell points at unit distance are consecutive on one pentagon. Three consecutive points determine the next."
+    },
+    {
+      "id": "B2",
+      "title": "Twelve sites and an intrinsic incident center",
+      "label": "Twelve vertices",
+      "kind": "paper",
+      "source": "paper/B.md",
+      "depends_on": [
+        "B1"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.icoVertices_mem",
+        "Model.icoVertices_card",
+        "Model.icoVertices_radius",
+        "Model.icosahedron_at",
+        "Model.hub_frame",
+        "Model.hub_all",
+        "Model.hub_exists",
+        "Model.hub_double_distance"
+      ],
+      "role": "Transport the affine continuation twice. The constructed sites share a center determined by an incident triple."
+    },
+    {
+      "id": "B3",
+      "title": "Directional support and center separation",
+      "label": "Center separation",
+      "kind": "paper",
+      "source": "paper/B.md",
+      "depends_on": [
+        "B2"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.ico_vertex_bound",
+        "Model.ico_separation_general",
+        "Model.hub_separation",
+        "Icosa.centerSeparation_gt",
+        "Model.ico_support"
+      ],
+      "role": "A directional support bound for the twelve vertices gives two successive applications of the distance bound."
+    },
+    {
+      "id": "B4",
+      "title": "Reciprocal radial steps force two close centers",
+      "label": "Radial steps",
+      "kind": "paper",
+      "source": "paper/B.md",
+      "depends_on": [
+        "B2"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.RadialSteps",
+        "Model.radial_near",
+        "Model.reciprocal_radial_distance"
+      ],
+      "role": "Two reciprocal steps generate distinct centers at separation below 0.57 times the step length."
+    },
+    {
+      "id": "B5",
+      "title": "Uniqueness, radial exclusion and the short-pair contradiction",
+      "label": "Radial exclusions",
+      "kind": "paper",
+      "source": "paper/B.md",
+      "depends_on": [
+        "SPLIT",
+        "B1",
+        "B2",
+        "B3",
+        "B4"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.noShort_hub_unique",
+        "Model.radial_exclusion",
+        "Model.dimer_hub_unique",
+        "Model.dimer_unit_sides_impossible"
+      ],
+      "role": "Separate consequences exclude double incidence, reciprocal outward contacts and the unit-sided dimer case."
+    },
+    {
+      "id": "B6",
+      "title": "Nearest exterior contacts",
+      "label": "Exterior contacts",
+      "kind": "paper",
+      "source": "paper/B.md",
+      "depends_on": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "B3",
+        "B5"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.exterior_exists",
+        "Model.Exterior.separated",
+        "Model.Exterior.strict",
+        "Model.Exterior.shared_nearest_bound",
+        "Model.Exterior.shared_nearest",
+        "Model.Exterior.ext_side",
+        "Model.Exterior.ext_far",
+        "Model.Exterior.side_projection",
+        "Model.Exterior.side_upper",
+        "Model.cover_direction",
+        "Model.Exterior.offaxis"
+      ],
+      "role": "A covering direction gives an exterior site. Midpoint bounds for shared centers force the exterior side bound."
+    },
+    {
+      "id": "B7",
+      "title": "Selection of five exterior centers",
+      "label": "Five centers",
+      "kind": "paper",
+      "source": "paper/B.md",
+      "depends_on": [
+        "B2",
+        "B3",
+        "B6"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.sites_growth_step",
+        "Model.sparse_preimage",
+        "Model.Exterior.sparse_axis",
+        "Model.Exterior.five_choice",
+        "Model.Exterior.five_centers",
+        "Model.external_five"
+      ],
+      "role": "Bounded displacement gives a site receiving at most one axial arrow. Five contacts retain the correct reverse orientation."
+    },
+    {
+      "id": "B8",
+      "title": "The five exterior centers violate the separation bound",
+      "label": "Angular contradiction",
+      "kind": "paper",
+      "source": "paper/B.md",
+      "depends_on": [
+        "B2",
+        "B3",
+        "B7"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.five_azimuth_angles",
+        "Model.five_azimuth",
+        "Model.external_slice_impossible",
+        "Model.external_five_impossible",
+        "Model.no_short"
+      ],
+      "role": "Two of the five directions have azimuthal separation at most 72 degrees. The one-third projection bound contradicts center separation."
+    },
+    {
+      "id": "C1",
+      "title": "Exclusion of two-sided short edges",
+      "label": "Two rays excluded",
+      "kind": "paper",
+      "source": "paper/C.md",
+      "depends_on": [
+        "A1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C8",
+        "C9",
+        "C10"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.column_min_height",
+        "Coordinates.selected_ring",
+        "Coordinates.pentagon_sites",
+        "Coordinates.column_vertex_chart",
+        "Coordinates.column_chart_obstruction",
+        "Model.no_both_rays",
+        "two_case_equivalence"
+      ],
+      "role": "Select the least positive height and realize the five linked coordinate tables. The cycle argument excludes both short rays."
+    },
+    {
+      "id": "C2",
+      "title": "Covering by sites on a supporting line",
+      "label": "Line covering",
+      "kind": "paper",
+      "source": "paper/C.md",
+      "depends_on": [
+        "A1",
+        "SPLIT"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.both_rays_at_all_centers",
+        "Model.column_cover",
+        "Model.column_complete",
+        "Model.columns_intersect",
+        "Model.column_separation",
+        "Model.column_reciprocal",
+        "Model.column_height",
+        "Model.column_near"
+      ],
+      "role": "Steps toward a target prove the strict half-unit covering bound. This gives reciprocity and the required height estimate."
+    },
+    {
+      "id": "C3",
+      "title": "The number and separation of unit rings",
+      "label": "Ring separation",
+      "kind": "paper",
+      "source": "paper/C.md",
+      "depends_on": [
+        "A1",
+        "C2"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.column_two_orbits",
+        "Model.column_unpaired",
+        "Model.column_distinct_rings",
+        "Model.shell_link_unique",
+        "Model.shell_half_link",
+        "Model.shell_matched_height",
+        "Model.vertical_pair_impossible"
+      ],
+      "role": "Classify the possible shell links and exclude the horizontal and vertical matches."
+    },
+    {
+      "id": "C4",
+      "title": "Coordinates at a unit edge",
+      "label": "Edge coordinates",
+      "kind": "paper",
+      "source": "paper/C.md",
+      "depends_on": [
+        "A1"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Coordinates.axis_to_edge",
+        "Coordinates.oriented_axis",
+        "Coordinates.aligned_edge",
+        "Coordinates.label_base",
+        "Coordinates.label_other",
+        "Coordinates.realize_chart",
+        "Coordinates.EdgeFrame.row_projection",
+        "Coordinates.EdgeFrame.cross_distance"
+      ],
+      "role": "The two orientations give compatible coordinates for actual sites. Reflections can interchange the cyclic labels."
+    },
+    {
+      "id": "C5",
+      "title": "Projection and direction of an outgoing edge",
+      "label": "Outgoing projection",
+      "kind": "paper",
+      "source": "paper/C.md",
+      "depends_on": [
+        "C4"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Coordinates.Chart.cutoff_exists",
+        "Coordinates.Chart.radius_loss",
+        "Cycle.arc_projection",
+        "Cycle.View.lower_of_no_hit",
+        "Cycle.View.strict",
+        "Cycle.View.left_strict",
+        "Cycle.View.right_strict"
+      ],
+      "role": "The angular cutoff bounds the projection when the positive arrow is absent. A unique outgoing arrow selects the larger projection."
+    },
+    {
+      "id": "C6",
+      "title": "The equatorial case on two-sided lines",
+      "label": "Two-ray equator",
+      "kind": "paper",
+      "source": "paper/C.md",
+      "depends_on": [
+        "A1",
+        "C2",
+        "C3"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.equator_all",
+        "Model.column_radius_floor",
+        "Model.equator_step",
+        "Model.equator_impossible"
+      ],
+      "role": "Two applications of the equatorial step force an incompatible orthogonal projection."
+    },
+    {
+      "id": "C7",
+      "title": "Projections of incoming edges",
+      "label": "Incoming projection",
+      "kind": "paper",
+      "source": "paper/C.md",
+      "depends_on": [
+        "C4"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Coordinates.AxisFrame.witness",
+        "Coordinates.Chart.witness_left",
+        "Coordinates.Chart.witness_right",
+        "Cycle.single_ring_indegree",
+        "Cycle.View.two_above",
+        "Cycle.View.same_witness"
+      ],
+      "role": "A short witness determines the two possible signs and the incoming projection. The equal-height case bounds the indegree."
+    },
+    {
+      "id": "C8",
+      "title": "The directed pentagon",
+      "label": "Directed pentagon",
+      "kind": "paper",
+      "source": "paper/C.md",
+      "depends_on": [
+        "C5",
+        "C7"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Cycle.directed_pentagon",
+        "Cycle.incoming_below_mean",
+        "Cycle.scalar_cycle_impossible",
+        "Coordinates.chart_cycle_impossible",
+        "Coordinates.regular_cycle_impossible"
+      ],
+      "role": "With the stated height alternatives the arrows force a cycle. Incoming projections lie below the mean."
+    },
+    {
+      "id": "C9",
+      "title": "The negative root",
+      "label": "Negative root",
+      "kind": "paper",
+      "source": "paper/C.md",
+      "depends_on": [
+        "C4",
+        "C7",
+        "C8"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Cycle.negative_chord_bound",
+        "Cycle.negative_angle_bound",
+        "Cycle.negative_projection_strict",
+        "Cycle.negative_cycle_impossible",
+        "Cycle.View.same_forbidden",
+        "Cycle.scalar_cycle_impossible"
+      ],
+      "role": "The strict chord estimate contradicts the remaining negative projection."
+    },
+    {
+      "id": "C10",
+      "title": "The projection bound on a supporting line",
+      "label": "Two-ray separation",
+      "kind": "paper",
+      "source": "paper/C.md",
+      "depends_on": [
+        "C2",
+        "C4",
+        "C5"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.column_cover",
+        "Model.column_separation",
+        "Coordinates.Chart.base_nonaxial",
+        "Coordinates.Chart.column_estimate",
+        "Cycle.View.local_hit",
+        "Coordinates.both_rays_cycle_impossible"
+      ],
+      "role": "The line-cover estimate provides the first separation alternative in the shared local projection argument."
+    },
+    {
+      "id": "D1",
+      "title": "Three nearest sites from different dimers",
+      "label": "Three nearest dimers",
+      "kind": "paper",
+      "source": "paper/D.md",
+      "depends_on": [
+        "A1",
+        "SPLIT"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Delone.extra_nearest",
+        "Model.dimer_three_nearest",
+        "three_centroid",
+        "Model.dimer_cover_sq",
+        "Model.dimer_cover",
+        "further_tie"
+      ],
+      "role": "Two compact maximizations give three nearest sites in distinct dimers and a centroid lower bound."
+    },
+    {
+      "id": "D2",
+      "title": "Visibility at the endpoints of a unit-ring side",
+      "label": "Visible sides",
+      "kind": "paper",
+      "source": "paper/D.md",
+      "depends_on": [
+        "A1",
+        "D1"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.dimer_invisible_bounds",
+        "Model.strict_cone_direction",
+        "Cone.orientation",
+        "Cone.hit_exists",
+        "Cone.opposite_hit_separate",
+        "Cone.aligned_close",
+        "Cone.forward_close",
+        "Cone.other_nearby",
+        "Model.dimer_ring_visible",
+        "Delone.covering_sphere",
+        "Model.cover_direction"
+      ],
+      "role": "Two directions on the covering sphere would give one site two short neighbors if a unit-ring side were invisible."
+    },
+    {
+      "id": "E1",
+      "title": "Unit heights and partners on a common hemisphere",
+      "label": "Partner heights",
+      "kind": "paper",
+      "source": "paper/E.md",
+      "depends_on": [
+        "A1",
+        "SPLIT"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.signedHeight",
+        "Model.axial_unit_opposite",
+        "Model.same_hemisphere_short_pair",
+        "Model.linked_unique",
+        "Model.unit_partner_distance_sq",
+        "Model.unit_partner_separation",
+        "Model.linked_rotate"
+      ],
+      "role": "Distance to the partner bounds the signed height. The nearest azimuth forces a match on a common hemisphere."
+    },
+    {
+      "id": "E2",
+      "title": "Counting paired sites by expansion of balls",
+      "label": "Ball counts",
+      "kind": "paper",
+      "source": "paper/E.md",
+      "depends_on": [
+        "E1",
+        "SPLIT"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.paired_iff_bisector",
+        "Model.dimer_population_step",
+        "Model.sites_cover_bound",
+        "Model.sites_max",
+        "Model.sites_growth_obstruction",
+        "Model.dimer_count_le",
+        "Model.paired_shell_structure",
+        "Model.dimer_shell_eq"
+      ],
+      "role": "Reversing an incidence and iterating a finite doubling bound gives the shell count inequality and then equality of the two sets."
+    },
+    {
+      "id": "E3",
+      "title": "Exclusion of pairs in the unit shell",
+      "label": "No shell pairs",
+      "kind": "paper",
+      "source": "paper/E.md",
+      "depends_on": [
+        "E1",
+        "E2"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.pairCenter_separation",
+        "Model.adjacent_choice",
+        "Model.star_propagate",
+        "Model.star_radius",
+        "Model.propagated_neighbor",
+        "Model.no_cross",
+        "Model.no_paired_site",
+        "Model.no_bisector_site",
+        "Model.dimer_height_strict",
+        "Model.dimer_distinct_opposite"
+      ],
+      "role": "Four unit cross distances propagate two nearby dimer midpoints. Their separation excludes the bisector sites as well."
+    },
+    {
+      "id": "E4",
+      "title": "Reciprocity of off-axis unit contacts",
+      "label": "Reciprocity",
+      "kind": "paper",
+      "source": "paper/E.md",
+      "depends_on": [
+        "D2",
+        "E1",
+        "E3"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.dimer_five_on_slice",
+        "Model.reversed_ring_transport",
+        "Model.reversed_ring_pole",
+        "Model.pole_latitude",
+        "Model.pole_second_height",
+        "Model.opposite_sites_partner_bound",
+        "Model.dimer_reverse_obstruction",
+        "Model.dimer_reciprocity",
+        "Model.pole_reflection"
+      ],
+      "role": "Five sites in a slice force a pole. The two height signs and horizontal determinants give the return contradiction."
+    },
+    {
+      "id": "F1",
+      "title": "Two close images of a point",
+      "label": "Two short words",
+      "kind": "paper",
+      "source": "paper/F.md",
+      "depends_on": [
+        "SETUP"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "FiniteStar.jump",
+        "FiniteStar.jump_twice",
+        "FiniteStar.near_bounds",
+        "FiniteStar.far_bounds",
+        "FiniteStar.near_distance",
+        "FiniteStar.far_distance",
+        "FiniteStar.close_centers"
+      ],
+      "role": "Two explicit pairs of images under a turn and an involution cover both ranges of c. Each squared separation lies strictly between zero and 0.69 times the squared scale."
+    },
+    {
+      "id": "F2",
+      "title": "An obstruction to a matched pair of dimers",
+      "label": "Matched dimers",
+      "kind": "paper",
+      "source": "paper/F.md",
+      "depends_on": [
+        "A1",
+        "SPLIT",
+        "F1"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "FiniteStar.midpoint_frame",
+        "FiniteStar.match_shape",
+        "FiniteStar.Flag",
+        "FiniteStar.rotate_site",
+        "FiniteStar.Flag.reverse",
+        "FiniteStar.Flag.rotate",
+        "FiniteStar.Flag.center",
+        "Model.centers_separated",
+        "FiniteStar.no_small_flag",
+        "Model.no_small_match"
+      ],
+      "role": "Two ordered pairs give a coordinate frame. Reversal and separate endpoint rotations preserve the configuration, contradicting midpoint separation for a small gap."
+    },
+    {
+      "id": "F3",
+      "title": "The height bound at a dimer endpoint",
+      "label": "Height bound",
+      "kind": "paper",
+      "source": "paper/F.md",
+      "depends_on": [
+        "A1",
+        "E3",
+        "F2"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "exists_turn_horizontal_dot_ge",
+        "Model.opposite_near",
+        "Model.dimer_active_bound"
+      ],
+      "role": "Transport a unit point at both endpoints and rotate one copy to the nearest azimuth. Violation of the quantitative inequality would produce the match in F2."
+    },
+    {
+      "id": "G1",
+      "title": "The isolated-dimer case",
+      "label": "Dimers excluded",
+      "kind": "paper",
+      "source": "paper/G.md",
+      "depends_on": [
+        "A1",
+        "B5",
+        "C4",
+        "C7",
+        "C8",
+        "C9",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.dimer_unit_sides",
+        "Model.dimer_unit_sides_impossible",
+        "Model.no_dimer"
+      ],
+      "role": "The shared positive-height obstruction forces unit sides. The dimer exclusion of B5 finishes the case."
+    },
+    {
+      "id": "G2",
+      "title": "Selection of a positive least height",
+      "label": "Positive height",
+      "kind": "paper",
+      "source": "paper/G.md",
+      "depends_on": [
+        "A1",
+        "D2",
+        "E3",
+        "E4",
+        "F3"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.dimer_distinct_rings",
+        "Model.dimer_gap_physical",
+        "Model.dimer_eq_all",
+        "Model.equatorial_pair_projections",
+        "Model.equatorial_radius_floor",
+        "Model.dimer_equator_impossible",
+        "Model.dimer_positive",
+        "Model.unit_side_longitude",
+        "Model.dimer_selected"
+      ],
+      "role": "F3 at zero bounds the gap from below. A short equatorial match contradicts this bound, so a longer side yields a positive least height."
+    },
+    {
+      "id": "G3",
+      "title": "The nonaxial projection estimate",
+      "label": "Nonaxial projection",
+      "kind": "paper",
+      "source": "paper/G.md",
+      "depends_on": [
+        "C4",
+        "C5",
+        "D2",
+        "F3",
+        "G2"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.dimer_transverse_projection",
+        "Model.dimer_partner_projection",
+        "Cycle.dimer_small_height",
+        "Cycle.dimer_small_gap",
+        "Cycle.View.local_hit",
+        "Model.dimer_active_bound"
+      ],
+      "role": "Under the nonaxial hypothesis a missing positive arrow forces b below 0.02 and h below 0.4, contradicting F3."
+    },
+    {
+      "id": "G4",
+      "title": "An axial side is impossible",
+      "label": "Axial exclusion",
+      "kind": "paper",
+      "source": "paper/G.md",
+      "depends_on": [
+        "E4",
+        "G2",
+        "G3"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Model.dimer_single_axial_impossible",
+        "Model.dimer_axial_exclusion",
+        "Coordinates.Chart.base_diagonal",
+        "Coordinates.Chart.base_chord",
+        "Model.dimer_projection_bounds",
+        "Coordinates.Chart.dimer_separation"
+      ],
+      "role": "Two rings contradict the partner gap. One ring would have a fixed-point-free involution on five points. Combine with G3."
+    },
+    {
+      "id": "G5",
+      "title": "The two alternatives for incoming edges",
+      "label": "Incoming signs",
+      "kind": "paper",
+      "source": "paper/G.md",
+      "depends_on": [
+        "C7",
+        "E4",
+        "G2"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "Coordinates.Chart.measured_gap",
+        "Coordinates.Chart.same_ring",
+        "Coordinates.Chart.two_rings",
+        "Cycle.View.two_above",
+        "Cycle.View.same_witness",
+        "Model.dimer_vertex_chart",
+        "Coordinates.dimer_chart_obstruction"
+      ],
+      "role": "All reverse heights agree with the minimum, or a different ring gives the gap and height bounds that exclude a negative sign."
+    },
+    {
+      "id": "RESULT",
+      "title": "Weak fivefold theorem",
+      "label": "Weak fivefold theorem",
+      "kind": "framework",
+      "source": "paper/End.md",
+      "depends_on": [
+        "SPLIT",
+        "A6",
+        "B8",
+        "C1",
+        "G1"
+      ],
+      "lean_status": "mapped",
+      "lean_support": [
+        "weakFivefold_iff_no_model",
+        "branch_equivalence",
+        "Model.no_short",
+        "Model.no_both_rays",
+        "Model.no_dimer",
+        "two_case_equivalence",
+        "no_short_equivalence",
+        "weak_fivefold"
+      ],
+      "role": "The three case exclusions discharge every hypothesis of the reduction. Solution exports the exact frozen type."
+    }
+  ]
+}

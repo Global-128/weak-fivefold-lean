@@ -1,0 +1,55 @@
+name: Formal verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  library:
+    name: Checked library and axiom inventory
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Install pinned elan
+        run: |
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the pinned dependency closure
+        run: |
+          lean --version
+          python3 scripts/cache.py
+          git diff --exit-code -- lean-toolchain lake-manifest.json lakefile.toml Challenge.lean
+      - name: Check dependency graph, manuscript estimates and Lean proofs
+        run: |
+          python3 docs/check_proof_dag.py
+          python3 scripts/test_verifier.py
+          python3 scripts/check_bounds.py
+          lake build
+          mkdir -p verification/ci
+          python3 docs/check_map.py 2>&1 | tee verification/ci/map.log
+          lake env lean docs/ExpandedTarget.lean 2>&1 | tee verification/ci/expanded.log
+        shell: bash
+      - name: Check Comparator controls and the three-case reduction
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y bubblewrap
+          python3 scripts/check_sandbox.py --out verification/ci-sandbox
+          lake comparator --config=comparator-reduction.json 2>&1 | tee verification/ci/reduction.log
+          lake comparator --config=comparator-column.json 2>&1 | tee verification/ci/column.log
+        shell: bash
+      - name: Test the exact main theorem with sandboxed Comparator
+        run: |
+          python3 scripts/verify.py --full --out verification/ci-full
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: verification-logs
+          path: verification/ci*/
+          if-no-files-found: warn

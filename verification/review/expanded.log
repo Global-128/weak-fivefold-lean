@@ -1,0 +1,3 @@
+'Fivefold.weak_fivefold' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Fivefold.weak_fivefold : Fivefold.WeakFivefold :=
+Fivefold.no_short_equivalence.mpr Fivefold.Model.no_short

@@ -1,0 +1,9 @@
+.lake/
+*.olean
+*.ilean
+*.olean.*
+*.ir
+__pycache__/
+.DS_Store
+*.pdf.tmp
+paper/tools/node_modules/

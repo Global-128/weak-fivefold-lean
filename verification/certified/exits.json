@@ -1,0 +1,8 @@
+{
+  "lake build": 0,
+  "python3 scripts/verify.py --full --out verification/certified-full": 0,
+  "python3 scripts/test_verifier.py": 0,
+  "python3 scripts/check_sandbox.py --out verification/controls": 0,
+  "lake comparator --config=comparator-reduction.json": 0,
+  "lake comparator --config=comparator-column.json": 0
+}

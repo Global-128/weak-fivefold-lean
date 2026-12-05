@@ -1,0 +1,51 @@
+Resolving dependencies
+Building ReductionExpected
+⚠ [5020/5034] Replayed Challenge
+warning: Challenge.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Topology.MetricSpace.Isometry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5021/5034] Ran Challenge:irArts
+warning: Challenge.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Topology.MetricSpace.Isometry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5026/5034] Replayed WeakFivefold.Delone
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Data.Set.Finite.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5027/5034] Ran WeakFivefold.Delone:irArts
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Data.Set.Finite.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [5032/5034] Built ReductionExpected (1.4s)
+Build completed successfully (5034 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Fivefold.branch_equivalence, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ReductionExpected
+Building WeakFivefold.Reduction
+⚠ [5020/5033] Replayed Challenge
+warning: Challenge.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Topology.MetricSpace.Isometry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5021/5033] Ran Challenge:irArts
+warning: Challenge.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Topology.MetricSpace.Isometry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5026/5033] Replayed WeakFivefold.Delone
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Data.Set.Finite.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5027/5033] Ran WeakFivefold.Delone:irArts
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Data.Set.Finite.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeakFivefold/Delone.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (5033 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Fivefold.branch_equivalence, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from WeakFivefold.Reduction
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

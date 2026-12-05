@@ -1,0 +1,7 @@
+{
+  "challenge_module": "ColumnExpected",
+  "solution_module": "WeakFivefold.BothRays",
+  "theorem_names": ["Fivefold.Model.no_both_rays", "Fivefold.two_case_equivalence"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

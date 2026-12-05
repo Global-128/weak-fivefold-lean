@@ -1,0 +1,4 @@
+probe-build exit 0
+Correct exit 0
+Changed exit 1
+Both sandbox controls passed. This test does not check the conjecture.

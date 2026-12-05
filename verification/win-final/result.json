@@ -1,0 +1,13 @@
+{
+  "challenge_sha256": "6ef450dba8ad01f6f776b688c9c086b2b4b3786bfe7da418514a899dd4415b8a",
+  "build": "passed",
+  "theorems_checked": 613,
+  "used_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "main_theorem_in_inventory": true,
+  "comparator": "not run",
+  "mode": "partial"
+}

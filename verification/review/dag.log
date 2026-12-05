@@ -1,0 +1,2 @@
+Proof DAG valid: 41 nodes, 113 edges, 38 manuscript IDs. Mermaid matches JSON.
+Topological order: SETUP -> A1 -> SPLIT -> A2 -> A3 -> A4 -> A5 -> A6 -> B1 -> B2 -> B3 -> B4 -> B5 -> B6 -> B7 -> B8 -> C2 -> C3 -> C4 -> C6 -> C5 -> C7 -> C8 -> C9 -> C10 -> C1 -> D1 -> D2 -> E1 -> E2 -> E3 -> E4 -> F1 -> F2 -> F3 -> G2 -> G3 -> G4 -> G5 -> G1 -> RESULT

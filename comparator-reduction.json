@@ -1,0 +1,7 @@
+{
+  "challenge_module": "ReductionExpected",
+  "solution_module": "WeakFivefold.Reduction",
+  "theorem_names": ["Fivefold.branch_equivalence"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
