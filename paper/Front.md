@@ -2,7 +2,11 @@
 
 **A proof of Dolbilin’s weak fivefold conjecture**
 
-Lean 4 companion manuscript · 6 December 2026
+Public research draft 0.2.0 · 6 December 2026 · Lean 4 and Mathlib
+
+[github.com/Global-128/weak-fivefold-lean](https://github.com/Global-128/weak-fivefold-lean) · [Corrections and questions](https://github.com/Global-128/weak-fivefold-lean/issues)
+
+AI assistants developed the argument, wrote the manuscript and produced the Lean proof. Independent human review of the mathematics and the formal statement is pending.
 
 ## Abstract
 

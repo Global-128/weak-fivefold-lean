@@ -1,4 +1,34 @@
-# Verification report · Revised manuscript · 6 December 2026
+# Verification report · Public research draft 0.2.0 · 6 December 2026
+
+## Which checks ran?
+
+- **Local Linux.** The original full verification is recorded below. A fresh
+  project build at commit `5ed4022` with the pinned Linux dependency cache
+  also completed all 5,153 Lake jobs. The two sandbox controls produced 0 and
+  1 with the expected mismatch. Both branch comparisons and the full verifier
+  exited 0. All 77 files in the [proof input manifest](certified/sources.sha256)
+  match the original public snapshot.
+- **GitHub Actions.** The [first run](https://github.com/Global-128/weak-fivefold-lean/actions/runs/47553896584)
+  failed at the bubblewrap UID mapping step. The [repair run at 5ed4022](https://github.com/Global-128/weak-fivefold-lean/actions/runs/47555377202)
+  passed the 613-entry audit, both controls, both branch checks and the full
+  main comparison. [Run metadata](hosted-5ed4022/run.json), [full result](hosted-5ed4022/result.json) and
+  [control verdicts](hosted-5ed4022/verdicts.json) identify that
+  commit and the original artifact digest. See [Actions](https://github.com/Global-128/weak-fivefold-lean/actions/workflows/verify.yml)
+  for the exact commit and outcome of later runs.
+- **Second kernel.** In an isolated Linux build copy, nanoda 0.4.17 and Lean 4.36.0
+  [accepted the export](certified-nanoda/result.json) of the same theorem.
+  See the [transcript](certified-nanoda/comparator.log) and [limitations](../docs/NANODA.md).
+- **Current manuscript.** The [0.2.0 PDF report](review/pdf-0.2.0.log) covers
+  29 pages, 56 bookmarks, 38 numbered items and 11 distinct external link targets.
+  The earlier edition's PDF record is retained below. The
+  [rotation audit](../docs/RotationCheck.lean) has
+  [ten separate axiom checks](review/rotation.log) outside the proof inventory.
+
+These checks establish specific formal and editorial properties. Independent human
+review of the mathematics, source correspondence and priority remains open.
+[Contribution record](../CONTRIBUTIONS.md) · [Rights notice](../RIGHTS.md)
+
+## Original verification at the initial public snapshot
 
 **The full Linux verification returned 0 for `Fivefold.weak_fivefold : Fivefold.WeakFivefold`.** The [machine report](certified-full/result.json), [exit codes](certified/exits.json) and [Comparator transcript](certified-full/comparator.log) record this run. The theorem has no additional geometric premises. The stated problem is [Dolbilin’s Conjecture 3](https://arxiv.org/pdf/2011.00558#page=4). See the [correspondence audit](../docs/STATEMENT.md) for the interpretation of fivefold rotation.
 
@@ -43,6 +73,8 @@ The [map](../docs/THEOREM_MAP.md) covers all 38 numbered assertions in this edit
 
 The [revised manuscript](../paper/weak-fivefold.pdf) uses the conditional vector-sum estimate in A4, strict line covering in C2, and finite midpoint inequalities in F1–F3. The dimer equator in G2 uses F3 at zero. The older arguments remain available in the [earlier edition](../history/README.md). This run establishes no separate certification of those earlier arguments.
 
-The PDF was rendered with 28 pages and 55 bookmarks. All pages were inspected after rendering, and [the text checks](review/pdf.log) covered all 38 numbered headings, page dates and word bounds.
+The [initial public PDF](https://github.com/Global-128/weak-fivefold-lean/blob/e943a4611ee1e547d742775ac86a2a30928d48bf/paper/weak-fivefold.pdf) was rendered with 28 pages and 55 bookmarks. All pages were inspected after rendering, and [the text checks](review/pdf.log) covered all 38 numbered headings, page dates and word bounds.
 
-Independent human mathematical review, historical priority assessment, authorship and licensing decisions, a hosted GitHub Actions run and publication are outstanding. No repository was pushed. The [reproduction guide](../docs/VERIFICATION.md) gives the commands and trust assumptions. The run directories linked above identify the delivered revision. Older local runs, if present in a working copy, describe earlier snapshots.
+The initial report was written before the repository was made public.
+For instructions and assumptions see the [reproduction guide](../docs/VERIFICATION.md).
+The published record of corrections is maintained in the [change log](../CHANGELOG.md).

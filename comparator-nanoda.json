@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Reference",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Fivefold.weak_fivefold"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

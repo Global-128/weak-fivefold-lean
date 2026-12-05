@@ -16,11 +16,14 @@ python3 docs/check_map.py
 python3 scripts/check_bounds.py
 python3 scripts/test_verifier.py
 lake env lean docs/ExpandedTarget.lean
+python3 scripts/check_rotation.py --log verification/repro-rotation.log
 python3 scripts/check_sandbox.py --out verification/repro-controls
 lake comparator --config=comparator-reduction.json
 lake comparator --config=comparator-column.json
 python3 scripts/verify.py --full --out verification/reproduction
 cat verification/reproduction/result.json
+python3 scripts/check_nanoda.py --out verification/repro-nanoda
+cat verification/repro-nanoda/result.json
 ```
 
 `scripts/cache.py` asks the official Mathlib cache for the transitive closure of the direct imports. The supplied [receipt](../verification/certified/setup.log) records the nine pinned checkouts, host environment and absence of prior project outputs. The [cache log](../verification/certified/cache.log) records 2,504 cached files. Lean, Lake, the operating system and the precompiled dependency cache are part of this reproduction environment.
@@ -46,7 +49,15 @@ The Linux snapshot is separate from the Windows working tree. For changed source
 4. Run the four negative verifier controls and the two sandbox controls. The sandbox test checks that two different proofs of one statement pass and that a different, provable statement fails. The proof graph checker tests data consistency. The declaration checker resolves the listed names and requires them to be reachable from the submitted theorem. Semantic correspondence between prose and formulas requires human review.
 5. From the release root, `sha256sum -c verification/certified/sources.sha256` checks the precise 77 inputs to the clean Linux run for this revision. The additional review files, rendered manuscript and receipts are covered by the archive checksum. A digest delivered with an archive detects accidental changes but does not authenticate its author.
 
-The [workflow](../.github/workflows/verify.yml) is intended for a repository with this folder at its root. It runs on pushes, pull requests and manual dispatches. Hosted runner permissions and the remote download path still require a live CI run.
+## Hosted checks and isolation
+
+The [workflow](../.github/workflows/verify.yml) runs on branch pushes, pull requests and manual dispatches. The [Actions page](https://github.com/Global-128/weak-fivefold-lean/actions/workflows/verify.yml) lists each commit separately. The first public run stopped at UID mapping. The public inventory now runs before the sandbox step. The preflight tests user and network namespaces under the runner account. On a restricted Ubuntu runner, the workflow loads an AppArmor rule for one root-owned copy of bubblewrap and sets Lake's `COMPARATOR_BWRAP` for later steps. It makes no host-wide sysctl change. If the probe still fails, the job stops.
+
+Both sandbox controls must report the expected verdicts. An exit code of 1 for the changed theorem counts only if the log records a statement mismatch. The full comparison and the [nanoda recheck](NANODA.md) must both pass. The workflow uploads logs even on failure. Check the two result files in `ci-full/` and `ci-nanoda/` for the exact run. The shipped local logs are preserved separately.
+
+## Publication metadata
+
+Run `python3 scripts/check_publication.py` with PyYAML and jsonschema installed. This fetches the CFF 1.2.0 and formalization v0.4 schemas at pinned commits, verifies their hashes and checks the citation, project links, rights notice and 77 proof inputs. This metadata check is separate from the proof. See the [paper tools](../paper/tools/README.md) for the independent PDF check.
 
 ## Manuscript checks
 

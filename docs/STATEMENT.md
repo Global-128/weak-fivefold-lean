@@ -28,6 +28,23 @@ def WeakFivefold : Prop :=
 
 Every physical line through x can be sent to the third axis by translating the center and choosing an orthonormal basis. Conversely, Euclidean isometries are affine, so the inverse image of this axis is a line. Orientation reversal can change the rotation to its inverse, which has the same invariant sets. A rotation of order five by twice the angle generates the same five-element subgroup. These observations explain the choice of a coordinate definition. The equivalence to a separate abstract rotation-group API has not been mechanized.
 
+## A separate check of the rotation matrix
+
+[RotationCheck.lean](RotationCheck.lean) imports the frozen challenge and Mathlib alone.
+It identifies the algebraic coefficients with the cosine and sine of 2π/5,
+proves that the fixed points are exactly the third axis, and gives minimal period
+five for every off-axis point. For each of the four angles ±72° and ±144°,
+`generators_iff` proves that `HasFivefold` is equivalent to invariance of the
+original cluster under the corresponding rotation conjugated by a centered frame.
+[All ten auxiliary axiom queries](../verification/review/rotation.log) use only
+the three permitted axioms. These are checks of the coordinate formulation. The geometric
+interpretation of an arbitrary ambient frame still warrants human review.
+
+Run `lake env lean docs/RotationCheck.lean` from the project root, or use
+[the driver](../scripts/check_rotation.py) to check the axiom output as well.
+These auxiliary results are outside the original 613-entry inventory and are
+not additional hypotheses of the main theorem.
+
 ## Reduction without changing the target
 
 `weakFivefold_iff_no_model` proves that the exact target is equivalent to emptiness of the common-frame model. One direction takes a counterexample and constructs the model, including a nearest off-axis witness. The other recovers a Delone set, congruence, and a bad point from a model. The original positive length d remains explicit. A calculation after rescaling in the manuscript cannot silently be treated as an identity at arbitrary d.

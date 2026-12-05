@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: >-
+  Cite the project and its version when referring to this research artifact.
+  The project name identifies the deposit. No individual mathematical
+  authorship or independent human review is asserted.
+title: "Local fivefold symmetry in three-dimensional Delone sets"
+authors:
+  - name: "weak-fivefold-lean project"
+type: software
+version: "0.2.0"
+date-released: "2026-12-06"
+repository-code: "https://github.com/Global-128/weak-fivefold-lean"
+url: "https://github.com/Global-128/weak-fivefold-lean/tree/v0.2.0"
+keywords:
+  - Delone sets
+  - discrete geometry
+  - Lean 4
+  - crystallography
+  - formal verification

@@ -2,6 +2,8 @@
 
 The [previous PDF](earlier-draft.pdf) and [previous Markdown](earlier-draft.md) are preserved from the earlier archive with SHA-256 `bcaeaee553ddbcff54813d4c35894405bed0201029d599c26748c9cf6875db33`. They document the history of the argument. Use the [current manuscript](../paper/weak-fivefold.pdf) and [current theorem map](../docs/THEOREM_MAP.md) for verification.
 
+The [detailed comparison](../DEVIATIONS.md) traces each replacement to its current Lean statements and the later steps that use it. For changes since the initial GitHub deposit, see the [publication history](../CHANGELOG.md).
+
 The revision keeps the main statement and all 38 numbering slots. Several slots now state different intermediate results.
 
 | ID | Earlier argument | Current proof |

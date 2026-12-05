@@ -7,6 +7,25 @@ on:
 permissions:
   contents: read
 jobs:
+  publication:
+    name: Citation, formalization metadata and proof input hashes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Validate metadata against pinned schemas
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-yaml python3-jsonschema
+          /usr/bin/python3 scripts/check_publication.py
+      - name: Check the distributed manuscript and PDF
+        run: |
+          python3 -m venv "$RUNNER_TEMP/paper-env"
+          grep '^PyMuPDF==' paper/tools/requirements.txt > "$RUNNER_TEMP/pdf-check.txt"
+          "$RUNNER_TEMP/paper-env/bin/pip" install --only-binary=:all: -r "$RUNNER_TEMP/pdf-check.txt"
+          "$RUNNER_TEMP/paper-env/bin/python" paper/tools/check_pdf.py
   library:
     name: Lean, axiom inventory and sandboxed Comparator
     runs-on: ubuntu-24.04
@@ -35,6 +54,7 @@ jobs:
           lake build
           mkdir -p verification/ci
           python3 docs/check_map.py 2>&1 | tee verification/ci/map.log
+          python3 scripts/check_rotation.py --log verification/ci/rotation.log
           lake env lean docs/ExpandedTarget.lean 2>&1 | tee verification/ci/expanded.log
         shell: bash
       - name: Audit all public axioms before starting the sandbox
@@ -80,6 +100,8 @@ jobs:
       - name: Test the exact main theorem with sandboxed Comparator
         run: |
           python3 scripts/verify.py --full --out verification/ci-full
+      - name: Recheck the same theorem with nanoda and Lean
+        run: python3 scripts/check_nanoda.py --out verification/ci-nanoda
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
