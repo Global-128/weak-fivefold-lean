@@ -1,5 +1,9 @@
-import WeakFivefold.DimerProjection
-import WeakFivefold.ColumnRings
+module
+
+public import WeakFivefold.DimerProjection
+public import WeakFivefold.ColumnRings
+
+@[expose] public section
 
 /-! Realization of the positive-height G2–G5 obstruction using linked
 charts. The endpoint with zero reverse excess is allowed. -/

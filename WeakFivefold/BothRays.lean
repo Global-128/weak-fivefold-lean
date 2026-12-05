@@ -1,5 +1,9 @@
-import WeakFivefold.ColumnCharts
-import WeakFivefold.Reduction
+module
+
+public import WeakFivefold.ColumnCharts
+public import WeakFivefold.Reduction
+
+@[expose] public section
 
 noncomputable section
 namespace Fivefold.Model

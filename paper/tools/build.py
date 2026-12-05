@@ -7,6 +7,11 @@ out=build.parent
 os.chdir(build)
 katex=Path(os.environ.get('KATEX_DIR',build/'node_modules'/'katex')).resolve()
 dist=katex/'dist'
+katex_version=json.loads((katex/'package.json').read_text(encoding='utf8'))['version']
+katex_license=(katex/'LICENSE').read_text(encoding='utf8').strip()
+if katex_version!='0.16.22' or '--' in katex_license:
+    raise SystemExit('Expected KaTeX 0.16.22 and an HTML-comment-safe license')
+license_note=f'<!-- KaTeX {katex_version}\n{katex_license}\n-->\n'
 os.environ['KATEX_DIR']=str(katex)
 css=(dist/'katex.min.css').read_text(encoding='utf8')
 def woff(m):
@@ -79,9 +84,9 @@ def insert(m):
     i=int(m[1])
     return '<div class="eq">'+eq[i]+'</div>' if formula[i][1] else eq[i]
 body=re.sub('MATHPLACEHOLDER([0-9]+)TEX',insert,''.join(sections)).replace('<p><div class="eq">','<div class="eq">').replace('</div></p>','</div>')
-html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local fivefold symmetry in three-dimensional Delone sets</title><style>'+css+'</style><body><article><nav>'+''.join(nav)+'</nav>'+body+'</article></body></html>'
-(out/'weak-fivefold.html').write_text(html,encoding='utf8')
-(out/'weak-fivefold.md').write_text('\n\n'.join(source).replace(r'\[','$$').replace(r'\]','$$').replace(r'\(','$').replace(r'\)','$')+'\n',encoding='utf8')
+html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local fivefold symmetry in three-dimensional Delone sets</title>'+license_note+'<style>'+css+'</style><body><article><nav>'+''.join(nav)+'</nav>'+body+'</article></body></html>'
+(out/'weak-fivefold.html').write_text(html,encoding='utf8',newline='\n')
+(out/'weak-fivefold.md').write_text('\n\n'.join(source).replace(r'\[','$$').replace(r'\]','$$').replace(r'\(','$').replace(r'\)','$')+'\n',encoding='utf8',newline='\n')
 print('formulas',len(formula))
 if os.environ.get("HTML_ONLY") == "1": raise SystemExit(0)
 with sync_playwright() as pw:
@@ -99,6 +104,9 @@ with sync_playwright() as pw:
     import pymupdf
     doc=pymupdf.open(stream=raw,filetype='pdf')
     doc.set_toc(toc)
+    edition=re.search(r'^Public research draft .+$',source[0],re.M).group()
+    doc.set_metadata({**doc.metadata,'author':'weak-fivefold-lean project',
+                      'subject':edition+' · Apache-2.0'})
     doc.save(out/'weak-fivefold.pdf',garbage=3,deflate=True)
     doc.close()
     browser.close()

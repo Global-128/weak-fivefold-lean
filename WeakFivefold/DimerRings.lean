@@ -1,6 +1,10 @@
-import WeakFivefold.Reciprocity
-import WeakFivefold.ChartCycle
-import WeakFivefold.RingAxial
+module
+
+public import WeakFivefold.Reciprocity
+public import WeakFivefold.ChartCycle
+public import WeakFivefold.RingAxial
+
+@[expose] public section
 
 /-! Quantitative two-ring separation for isolated dimers. -/
 noncomputable section

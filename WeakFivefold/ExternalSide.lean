@@ -1,5 +1,9 @@
-import WeakFivefold.NearestFace
-import WeakFivefold.RingEnd
+module
+
+public import WeakFivefold.NearestFace
+public import WeakFivefold.RingEnd
+
+@[expose] public section
 
 /-! Distances between the five closest exterior contacts and the possible
 additional axial contact. -/

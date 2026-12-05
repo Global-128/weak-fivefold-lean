@@ -1,5 +1,9 @@
-import WeakFivefold.ExternalOrbit
-import WeakFivefold.ExternalSide
+module
+
+public import WeakFivefold.ExternalOrbit
+public import WeakFivefold.ExternalSide
+
+@[expose] public section
 
 /-! Select five distinct exterior icosahedra whose nearest vertices see the
 original site off-axis. A possible axial site replaces the sole bad choice. -/

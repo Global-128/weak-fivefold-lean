@@ -1,4 +1,8 @@
-import WeakFivefold.FlagFrame
+module
+
+public import WeakFivefold.FlagFrame
+
+@[expose] public section
 
 /-! A short matching with equal cross distances gives the geometric flag
 used in the finite midpoint argument. -/

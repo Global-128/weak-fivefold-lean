@@ -1,4 +1,8 @@
-import WeakFivefold.Branches
+module
+
+public import WeakFivefold.Branches
+
+@[expose] public section
 
 /-! Independently stated and proved reference for the reduction only.
 No import of WeakFivefold.Reduction or the umbrella module. -/

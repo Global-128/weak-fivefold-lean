@@ -1,4 +1,8 @@
-import WeakFivefold.Delone
+module
+
+public import WeakFivefold.Delone
+
+@[expose] public section
 
 /-! A single coordinate model for all of the pointed clusters. The physical
 distance d is retained in place of rescaling the ambient space. Every listed

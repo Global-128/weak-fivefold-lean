@@ -1,4 +1,8 @@
-import WeakFivefold.Branches
+module
+
+public import WeakFivefold.Branches
+
+@[expose] public section
 
 namespace Fivefold
 

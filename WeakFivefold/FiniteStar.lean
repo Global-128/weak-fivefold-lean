@@ -1,5 +1,9 @@
-import WeakFivefold.EdgeBasis
-import WeakFivefold.Star
+module
+
+public import WeakFivefold.EdgeBasis
+public import WeakFivefold.Star
+
+@[expose] public section
 
 /-! A finite substitute for a crystallographic group argument. Two pairs
 of points in a short word orbit suffice for the small-gap regime. -/

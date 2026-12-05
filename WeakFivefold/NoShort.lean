@@ -1,7 +1,11 @@
-import WeakFivefold.RingEnd
-import WeakFivefold.ExternalBound
-import WeakFivefold.ExternalFive
-import WeakFivefold.HubExclusion
+module
+
+public import WeakFivefold.RingEnd
+public import WeakFivefold.ExternalBound
+public import WeakFivefold.ExternalFive
+public import WeakFivefold.HubExclusion
+
+@[expose] public section
 
 namespace Fivefold.Model
 

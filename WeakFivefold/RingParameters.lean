@@ -1,4 +1,8 @@
-import WeakFivefold.ColumnRings
+module
+
+public import WeakFivefold.ColumnRings
+
+@[expose] public section
 
 /-! Realization of the positive ring parameters directly from the normalized height. -/
 noncomputable section

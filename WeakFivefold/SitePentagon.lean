@@ -1,4 +1,8 @@
-import WeakFivefold.ChartLabels
+module
+
+public import WeakFivefold.ChartLabels
+
+@[expose] public section
 
 /-! The cycle order comes from iterating the same physical rotation at the
 base site. Both neighbors in the reverse ring are actual sites. -/

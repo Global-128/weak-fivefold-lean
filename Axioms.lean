@@ -1,3 +1,5 @@
+module
+
 import WeakFivefold
 import Solution
 

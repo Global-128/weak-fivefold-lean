@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.MetricSpace.Isometry
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.MetricSpace.Isometry
+
+@[expose] public section
 
 /-! The frozen mathematical problem. This file does not import proof modules. -/
 noncomputable section

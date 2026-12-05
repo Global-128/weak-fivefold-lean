@@ -12,17 +12,21 @@ Dolbilin [1] asks whether a fivefold axis can occur when all pointed $2R$-cluste
 
 Shtogrin [4] discusses Dolbilin’s question and uses a shortest off-axis segment in the analysis of an axis of order six. In A1 we use the least off-axis distance as our unit. Every shorter edge must be axial at both ends, while the fivefold rotation puts each nearest off-axis neighbor on a regular pentagon.
 
-For an arbitrary three-dimensional Delone set, Dolbilin and Shtogrin [5] show that sites at which all local rotations have order at most six form a Delone set. That bound still allows order five. The congruence hypothesis used here lets us transfer a single local rotation to every site. The stronger conjectures for arbitrary Delone sets and the sharp regularity radius remain outside the scope of this proof. See [6] for a survey.
+For an arbitrary three-dimensional Delone set, Dolbilin and Shtogrin [5] show that sites at which all local rotations have order at most six form a Delone set. That bound still allows order five. The congruence hypothesis used here lets us transfer a single local rotation to every site. The stronger conjectures for arbitrary Delone sets and the sharp regularity radius remain outside the scope of this proof.
+
+Dolbilin’s survey [6, §7] states the conjecture at radius $2R$ as Conjecture 7.1. Theorem 7.6 there assumes congruence of the pointed $4R$-clusters and rules out rotations of order five in their groups $S_x(4R)$. A footnote cites work in preparation. Our theorem implies this result because both the congruences and any such rotation restrict to the concentric $2R$-clusters. The $2R$ formulation requires no extension of either map.
 
 ## Formal statement and verification
 
 The theorem `Fivefold.weak_fivefold` in `Solution.lean` proves the proposition fixed in `Challenge.lean`. The formal development keeps the positive length scale explicit. The divisions by this scale correspond to choosing unit length in A1. The formal argument also retains the two possible cyclic labels in each local coordinate frame.
 
-The [theorem map](https://github.com/Global-128/weak-fivefold-lean/blob/e943a4611ee1e547d742775ac86a2a30928d48bf/docs/THEOREM_MAP.md) lists the Lean declarations supporting each numbered assertion. The two proofs compared by Comparator share the geometric lemmas. Checking them establishes a formal result. Readers must still assess the English argument and the interpretation of a fivefold axis in the [coordinate definition](https://github.com/Global-128/weak-fivefold-lean/blob/e943a4611ee1e547d742775ac86a2a30928d48bf/Challenge.lean).
+The [theorem map](https://github.com/Global-128/weak-fivefold-lean/blob/v0.3.0/docs/THEOREM_MAP.md) identifies the Lean lemmas for each numbered assertion. Comparator checks the solution against two targets. The standalone statement in `PalomarChallenge.lean` contains one `sorry` in place of a proof. The proof modules never import this template. The second target, `Reference.lean`, assembles the theorem separately from shared geometric lemmas. Independent human review of the argument and its [coordinate formulation](https://github.com/Global-128/weak-fivefold-lean/blob/v0.3.0/Challenge.lean) remains open.
 
 ## Contributions and revision history
 
-The project initiator requested the investigation and specified the verification criteria. AI assistants developed the candidate proof, formalized it, aligned the exposition with the Lean development and ran the recorded checks. The [first public proof, e943a46](https://github.com/Global-128/weak-fivefold-lean/tree/e943a4611ee1e547d742775ac86a2a30928d48bf), already included the revised arguments in A4, C2 and F1–F3. Version 0.2.0 expands the attribution and literature discussion without changing the main theorem or Chapters A–G. No claim of priority or peer review is made. Please report any discrepancy through [GitHub Issues](https://github.com/Global-128/weak-fivefold-lean/issues).
+Global-128 initiated the project, selected the question, organized the work, set the verification criteria and maintains the repository. AI assistants developed the mathematical argument, wrote the Lean code and manuscript, and ran the recorded checks. Global-128 claims no authorship of the argument or code.
+
+The [initial public version](https://github.com/Global-128/weak-fivefold-lean/tree/e943a4611ee1e547d742775ac86a2a30928d48bf) includes the revised arguments in A4, C2 and F1–F3. Version 0.3.0 adopts Lean’s module system and retains the theorem and Chapters A–G of version 0.2.0. The [literature search](https://github.com/Global-128/weak-fivefold-lean/blob/v0.3.0/PRIORITY.md) leaves priority open. This draft claims neither peer review nor Palomar registration.
 
 ## References
 
@@ -31,4 +35,4 @@ The project initiator requested the investigation and specified the verification
 3. N. Dolbilin, A. Garber, U. Leopold, E. Schulte and M. Senechal. [On the Regularity Radius of Delone Sets in $\mathbb R^3$](https://doi.org/10.1007/s00454-021-00292-6). *Discrete Comput. Geom.* **66** (2021), 996–1024.
 4. M. I. Shtogrin. [On a convex polyhedron in a regular point system](https://doi.org/10.1070/IM9265). *Izv. Math.* **86** (2022), 586–619.
 5. N. Dolbilin and M. Shtogrin. [Local groups in Delone sets in the Euclidean space](https://doi.org/10.1107/S2053273322007549). *Acta Cryst. A* **78** (2022), 452–458.
-6. N. P. Dolbilin. [Local Theory of Regular Systems and Delone Sets](https://doi.org/10.1134/S008154382402007X). *Proc. Steklov Inst. Math.* **325** (2024), 120–135.
+6. N. P. Dolbilin. [Local Theory of Regular Systems and Delone Sets](https://doi.org/10.1134/S008154382402007X). *Proc. Steklov Inst. Math.* **325** (2024), 120–135. [Russian original](https://doi.org/10.4213/tm4397), *Trudy Mat. Inst. Steklova* **325** (2024), 129–145, §7, pp. 143–144.

@@ -1,5 +1,6 @@
 """Check the distributed PDF and HTML against the combined English manuscript."""
 from pathlib import Path
+import hashlib
 import re
 
 import pymupdf
@@ -26,11 +27,18 @@ headings = [
 links = set(re.findall(r"\]\((https://[^)]+)\)", source))
 check(links and links == set(re.findall(r'href="(https://[^"]+)"', html)), "HTML links differ from source")
 check("MATHPLACEHOLDER" not in html and "katex-error" not in html, "Unrendered math in HTML")
+license_note = re.search(r"<!-- KaTeX 0\.16\.22\n(.*?)\n-->", html, re.S)
+check(license_note and hashlib.sha256(license_note[1].encode("utf-8")).hexdigest() ==
+      "d3c8c167dfa0a8a7f2ace9fc23ddfb89e609adc13b113e958bede249592b852d",
+      "Missing or altered KaTeX 0.16.22 MIT license in offline HTML")
 edition = re.search(r"^Public research draft ([\d.]+) · (\d+ \w+ \d{4}) ·", source, re.M)
 check(edition, "Missing draft version and date")
 version, date = edition.groups()
 
 with pymupdf.open(paper / "weak-fivefold.pdf") as pdf:
+    check(pdf.metadata["author"] == "weak-fivefold-lean project" and
+          pdf.metadata["subject"] == edition[0] + " Lean 4 and Mathlib · Apache-2.0",
+          "Unexpected PDF attribution or edition metadata")
     toc = pdf.get_toc()
     check([(level, normalized(name)) for level, name, _ in toc] == headings,
           "PDF bookmarks differ from manuscript headings")
@@ -53,4 +61,5 @@ with pymupdf.open(paper / "weak-fivefold.pdf") as pdf:
     print(f"Draft {version}, {date}. {len(pdf)} pages, {len(toc)} bookmarks, {len(markers)} numbered items.")
     print(f"All {len(links)} distinct external link targets agree across Markdown, HTML and PDF.")
     print("A4 dimensions, dates, page numbers and extracted word bounds passed.")
+    print("PDF project credit and edition metadata passed. Offline HTML includes the KaTeX 0.16.22 MIT license.")
     print(*records, sep="\n")

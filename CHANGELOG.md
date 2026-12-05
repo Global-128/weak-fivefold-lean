@@ -1,5 +1,12 @@
 # Publication history
 
+## 0.3.0 · 6 December 2026
+
+- Release original project material under Apache-2.0 and preserve third-party notices. Identify Global-128 as initiator, organizer and maintainer. Record AI contributions and the human authorship limitation.
+- Publish the [priority investigation](PRIORITY.md) and compare the 2R statement with the 4R theorem. Update the English paper, citation files and metadata.
+- Port to Lean modules while retaining the frozen proposition. Check its prior digest, the exact isolated question, and both main comparisons. Add two negative controls and a manual [Palomar preflight](docs/PALOMAR.md).
+- Record a [new Linux build and two-kernel verification](verification/REPORT.md). The question contains one authorized placeholder. All proofs remain free of placeholders.
+
 ## 0.2.0 · 6 December 2026
 
 - Added a research-status notice and a public corrections link to the

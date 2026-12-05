@@ -1,4 +1,8 @@
-import WeakFivefold.ReciprocalOrbit
+module
+
+public import WeakFivefold.ReciprocalOrbit
+
+@[expose] public section
 
 /-! Reverse unit contacts in the isolated dimer case. The normalized
 latitude of the exceptional ring is forced by the axial pole. -/

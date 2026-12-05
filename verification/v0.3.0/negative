@@ -1,0 +1,8 @@
+Challenge SHA-256 (LF) aa83c87b6c62b537761be8e3793903a10e0e8b728703362f4e1be12edecfd2e2
+REJECTED strict instead of closed cluster - frozen Challenge.lean changed
+REJECTED registration theorem changed - isolated judge must exactly mirror the frozen statement
+REJECTED imported registration stub - judge dependency in Solution.lean
+REJECTED stale inventory
+REJECTED extra axiom - forbidden axioms: T {'new_unproved_fact'}
+REJECTED missing report - axiom inventory mismatch: {'T'}
+All six negative controls passed.

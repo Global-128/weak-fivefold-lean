@@ -1,4 +1,8 @@
-import WeakFivefold.DimerRings
+module
+
+public import WeakFivefold.DimerRings
+
+@[expose] public section
 
 /-! The exceptional axial side in the isolated dimer case. -/
 noncomputable section

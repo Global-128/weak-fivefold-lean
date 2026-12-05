@@ -2,7 +2,9 @@
 
 **A proof of Dolbilin’s weak fivefold conjecture**
 
-Public research draft 0.2.0 · 6 December 2026 · Lean 4 and Mathlib
+**weak-fivefold-lean project** · Initiated and maintained by Global-128 · [Apache-2.0](https://github.com/Global-128/weak-fivefold-lean/blob/v0.3.0/LICENSE)
+
+Public research draft 0.3.0 · 6 December 2026 · Lean 4 and Mathlib
 
 [github.com/Global-128/weak-fivefold-lean](https://github.com/Global-128/weak-fivefold-lean) · [Corrections and questions](https://github.com/Global-128/weak-fivefold-lean/issues)
 
@@ -23,7 +25,7 @@ A bounded subset of $X$ is finite, by packing disjoint open balls of radius $\de
 
 **Main theorem.** Suppose that for all $x,y\in X$ there is an isometry $f$ of the ambient Euclidean space with $f(x)=y$ and $f(C_x)=C_y$. Then for every $x\in X$, no rotation through $2\pi/5$ about any line through $x$ preserves $C_x$.
 
-This is Conjecture 3 in [Dolbilin, *Local Groups in Delone Sets*, p. 4](https://arxiv.org/pdf/2011.00558#page=4). A rotation by $4\pi/5$ or either inverse generates the same cyclic group. Reflections are allowed in the maps matching clusters. Neither periodicity nor vertex transitivity is assumed. The rotation at a site is required to preserve only its closed cluster.
+This is Conjecture 3 in [Dolbilin, *Local Groups in Delone Sets*, p. 4](https://arxiv.org/pdf/2011.00558#page=4). Dolbilin restates it as Conjecture 7.1 in §7 of [6]. A rotation by $4\pi/5$ or either inverse generates the same cyclic group. Reflections are allowed in the maps matching clusters. Neither periodicity nor vertex transitivity is assumed. The rotation at a site is required to preserve only its closed cluster.
 
 ## Organization of the argument
 

@@ -1,0 +1,399 @@
+{
+  "search_date": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "github": [
+    {
+      "category": "code",
+      "query": "\"Dolbilin\" language:Lean",
+      "matched": 10,
+      "partial": false,
+      "repositories": [
+        "facebookresearch/atlas-lean",
+        "google-deepmind/formal-papers"
+      ]
+    },
+    {
+      "category": "code",
+      "query": "\"Delone\" \"fivefold\"",
+      "matched": 49,
+      "partial": false,
+      "repositories": [
+        "EmergenceByDesign/The-Lambda-Principle-of-Irreducibility",
+        "Ginden/tilings",
+        "Itttikorn/dsde-project",
+        "Ministry-of-Learning-of-Jura-Kites/Originium",
+        "Niels-NTG/GDMC2024",
+        "Songblabla/datasci",
+        "WalkerCze3/DataSci",
+        "bendyline/knowledge",
+        "cabosanlucas/document_similarity_using_tfidf",
+        "ehijano/rss_fetch",
+        "fongisthe1/DataSciProject",
+        "inwpuun/data-final-proj",
+        "iopwsy/arXiv_cond-mat",
+        "kirwalabanmutai-hub/campus-link",
+        "lubr5/CSU44061_MachineLearning",
+        "m3yrin/naqanet_notebook",
+        "mlbileschi/Perl-Quiz",
+        "mr-highball/beat-parkinsons",
+        "prinnasit/DataSci-Project",
+        "royswastik/intelligent-team-building-recommendation-system",
+        "sbchou/mediacloud-testing",
+        "simon-dedeo/ias-transcripts",
+        "the-omega-institute/trureturing-books",
+        "triadwoozie/douri",
+        "twenhui2-afk/daily-paper-reader",
+        "tyler3497/post_more",
+        "unedtamps/my-thesis",
+        "yonglert/BT4222_Group21",
+        "yuribeats/prowave"
+      ]
+    },
+    {
+      "category": "code",
+      "query": "\"WeakFivefold\" language:Lean",
+      "matched": 0,
+      "partial": false,
+      "repositories": []
+    },
+    {
+      "category": "code",
+      "query": "\"5-gonal symmetry\"",
+      "matched": 0,
+      "partial": false,
+      "repositories": []
+    },
+    {
+      "category": "code",
+      "query": "\"2011.00558\" \"Delone\"",
+      "matched": 1,
+      "partial": false,
+      "repositories": [
+        "Niels-NTG/GDMC2024"
+      ]
+    },
+    {
+      "category": "code",
+      "query": "\"2R-clusters\" \"Delone\"",
+      "matched": 0,
+      "partial": false,
+      "repositories": []
+    },
+    {
+      "category": "code",
+      "query": "\"Dolbilin\" \"fivefold\"",
+      "matched": 1,
+      "partial": false,
+      "repositories": [
+        "Niels-NTG/GDMC2024"
+      ]
+    },
+    {
+      "category": "code",
+      "query": "\"Dolbilin\" \"5-fold\"",
+      "matched": 1,
+      "partial": false,
+      "repositories": [
+        "gumuxiansheng/AltmetricGrab"
+      ]
+    },
+    {
+      "category": "code",
+      "query": "\"PointedCongruent\" language:Lean",
+      "matched": 0,
+      "partial": false,
+      "repositories": []
+    },
+    {
+      "category": "code",
+      "query": "\"5-gonal\" language:Lean",
+      "matched": 1,
+      "partial": false,
+      "repositories": [
+        "google-deepmind/formal-papers-2018"
+      ]
+    },
+    {
+      "category": "code",
+      "query": "\"fivefold\" \"Delone\" language:Lean",
+      "matched": 0,
+      "partial": false,
+      "repositories": []
+    },
+    {
+      "category": "code",
+      "query": "\"fivefold\" \"cluster\" language:Lean",
+      "matched": 0,
+      "partial": false,
+      "repositories": []
+    },
+    {
+      "category": "code",
+      "query": "\"5-fold\" \"Delone\" language:Lean",
+      "matched": 0,
+      "partial": false,
+      "repositories": []
+    },
+    {
+      "category": "code",
+      "query": "\"Delone\" \"cluster\" language:Lean",
+      "matched": 3,
+      "partial": false,
+      "repositories": [
+        "fxeqxmulfx/transformer",
+        "google-deepmind/formal-papers"
+      ]
+    },
+    {
+      "category": "code",
+      "query": "\"fivefold\" \"Dolbilin\" in:file language:TeX",
+      "matched": 0,
+      "partial": false,
+      "repositories": []
+    },
+    {
+      "category": "code",
+      "query": "\"5-gonal\" \"Delone\" language:TeX",
+      "matched": 0,
+      "partial": false,
+      "repositories": []
+    },
+    {
+      "category": "code",
+      "query": "\"2011.00558\" language:Lean",
+      "matched": 0,
+      "partial": false,
+      "repositories": []
+    },
+    {
+      "category": "code",
+      "query": "\"Delone\" \"congruent\" language:Lean",
+      "matched": 0,
+      "partial": false,
+      "repositories": []
+    },
+    {
+      "category": "code",
+      "query": "\"DeloneSet\" \"rotation\" language:Lean",
+      "matched": 0,
+      "partial": false,
+      "repositories": []
+    },
+    {
+      "category": "code",
+      "query": "\"Shtogrin\" language:Lean",
+      "matched": 8,
+      "partial": false,
+      "repositories": [
+        "facebookresearch/atlas-lean"
+      ]
+    },
+    {
+      "category": "commits",
+      "query": "\"weak fivefold\"",
+      "matched": 1,
+      "partial": false,
+      "repositories": [
+        "Global-128/weak-fivefold-lean"
+      ]
+    },
+    {
+      "category": "commits",
+      "query": "\"Dolbilin\" \"Delone\"",
+      "matched": 1,
+      "partial": false,
+      "repositories": [
+        "MathieuDutSik/polyhedral_common"
+      ]
+    },
+    {
+      "category": "commits",
+      "query": "\"5-gonal\" \"Delone\"",
+      "matched": 0,
+      "partial": false,
+      "repositories": []
+    },
+    {
+      "category": "issues",
+      "query": "\"Dolbilin\" \"fivefold\"",
+      "matched": 0,
+      "partial": false,
+      "repositories": []
+    },
+    {
+      "category": "issues",
+      "query": "\"Dolbilin\" \"5-gonal\"",
+      "matched": 0,
+      "partial": false,
+      "repositories": []
+    },
+    {
+      "category": "issues",
+      "query": "\"Delone\" \"fivefold\" \"cluster\"",
+      "matched": 0,
+      "partial": false,
+      "repositories": []
+    },
+    {
+      "category": "repositories",
+      "query": "\"Dolbilin\" \"Delone\" in:readme",
+      "matched": 1,
+      "partial": false,
+      "repositories": [
+        "Global-128/weak-fivefold-lean"
+      ]
+    },
+    {
+      "category": "repositories",
+      "query": "\"fivefold\" \"Delone\" in:readme",
+      "matched": 1,
+      "partial": false,
+      "repositories": [
+        "Global-128/weak-fivefold-lean"
+      ]
+    },
+    {
+      "category": "repositories",
+      "query": "\"5-gonal\" \"Delone\" in:readme",
+      "matched": 0,
+      "partial": false,
+      "repositories": []
+    },
+    {
+      "category": "repositories",
+      "query": "\"Delone\" language:Lean in:readme",
+      "matched": 8,
+      "partial": false,
+      "repositories": [
+        "BingoBaggins/deleted-primes",
+        "BorisTheBrave/lean-voronoi-nbhd",
+        "Dugongue/MathProofs",
+        "gunjunlee/unsolvedmath-sadun",
+        "pointlander/cantor",
+        "richardsondx/lean-packing-optimization",
+        "stalex444/chiral-padovan-histories",
+        "stalex444/pdt-inflation-model-set-dimension"
+      ]
+    },
+    {
+      "category": "repositories",
+      "query": "\"Dolbilin\" language:Lean in:readme",
+      "matched": 0,
+      "partial": false,
+      "repositories": []
+    },
+    {
+      "category": "repositories",
+      "query": "\"weak fivefold\" in:readme",
+      "matched": 1,
+      "partial": false,
+      "repositories": [
+        "Global-128/weak-fivefold-lean"
+      ]
+    },
+    {
+      "category": "repositories",
+      "query": "\"Delone sets\" in:name,description,readme language:Lean",
+      "matched": 6,
+      "partial": false,
+      "repositories": [
+        "BorisTheBrave/lean-voronoi-nbhd",
+        "gunjunlee/unsolvedmath-sadun",
+        "pointlander/cantor",
+        "richardsondx/lean-packing-optimization",
+        "stalex444/chiral-padovan-histories",
+        "stalex444/pdt-inflation-model-set-dimension"
+      ]
+    }
+  ],
+  "palomar": {
+    "endpoint": "https://data.palomar-registry.org/api/v1/results",
+    "revision": 2037,
+    "totals": {
+      "results": 2123,
+      "projects": 1605
+    },
+    "queries": [
+      {
+        "query": "2011.00558",
+        "records_returned": 0,
+        "result_ids": []
+      },
+      {
+        "query": "5-fold",
+        "records_returned": 14,
+        "result_ids": [
+          "PALOMAR-2026-12-04-000063",
+          "PALOMAR-2026-12-04-000056",
+          "PALOMAR-2026-11-28-000082",
+          "PALOMAR-2026-11-27-000076",
+          "PALOMAR-2026-11-27-000028",
+          "PALOMAR-2026-10-19-000015",
+          "PALOMAR-2026-10-19-000012",
+          "PALOMAR-2026-10-18-000024",
+          "PALOMAR-2026-10-12-000005",
+          "PALOMAR-2026-09-30-000002",
+          "PALOMAR-2026-09-23-000004",
+          "PALOMAR-2026-09-20-000002",
+          "PALOMAR-2026-09-01-000013",
+          "PALOMAR-2026-08-31-000019"
+        ]
+      },
+      {
+        "query": "5-gonal",
+        "records_returned": 0,
+        "result_ids": []
+      },
+      {
+        "query": "Delone",
+        "records_returned": 1,
+        "result_ids": [
+          "PALOMAR-2026-10-22-000030"
+        ]
+      },
+      {
+        "query": "Dolbilin",
+        "records_returned": 0,
+        "result_ids": []
+      },
+      {
+        "query": "Fermat",
+        "records_returned": 7,
+        "result_ids": [
+          "PALOMAR-2026-11-23-000033",
+          "PALOMAR-2026-11-23-000023",
+          "PALOMAR-2026-11-28-000005",
+          "PALOMAR-2026-11-24-000020",
+          "PALOMAR-2026-11-22-000016",
+          "PALOMAR-2026-10-09-000002",
+          "PALOMAR-2026-08-20-000005"
+        ]
+      },
+      {
+        "query": "Shtogrin",
+        "records_returned": 0,
+        "result_ids": []
+      },
+      {
+        "query": "crystallography",
+        "records_returned": 2,
+        "result_ids": [
+          "PALOMAR-2026-10-21-000012",
+          "PALOMAR-2026-10-15-000017"
+        ]
+      },
+      {
+        "query": "fivefold",
+        "records_returned": 0,
+        "result_ids": []
+      },
+      {
+        "query": "regularity radius",
+        "records_returned": 1,
+        "result_ids": [
+          "PALOMAR-2026-10-27-000015"
+        ]
+      }
+    ]
+  }
+}

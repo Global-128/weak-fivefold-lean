@@ -1,6 +1,10 @@
-import WeakFivefold.Hub
-import WeakFivefold.Icosa
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+module
+
+public import WeakFivefold.Hub
+public import WeakFivefold.Icosa
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+
+@[expose] public section
 
 /-! The five external directions in B8. After choosing the smallest
 azimuth as origin, a separation strictly greater than one fifth of the

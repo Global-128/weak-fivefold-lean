@@ -1,6 +1,6 @@
 # Mathematical audit of the revised proof
 
-This internal review follows the seven chapter sources, the [frozen statement](../Challenge.lean) and the proof exported by [Solution.lean](../Solution.lean). The [revision record](../history/README.md) explains which numbered statements were reformulated. An earlier number can denote a different assertion in the historical draft.
+This internal AI-assisted review follows the seven chapter sources, the [frozen statement](../Challenge.lean) and the proof exported by [Solution.lean](../Solution.lean). The [revision record](../history/README.md) explains which numbered statements were reformulated. An earlier number can denote a different assertion in the historical draft.
 
 ## Statement and scope
 
@@ -31,4 +31,4 @@ A hypothetical bad point gives a single marked cluster model. Frames at the othe
 
 ## What was checked
 
-The [graph](ROADMAP.md) orders the arguments above without a cycle. A separate Lean traversal starts at the public theorem and follows project declarations in their types and bodies. Every name listed in the [map](THEOREM_MAP.md) occurs in that traversal. The direction of a manuscript arrow expresses a mathematical use, so a private subargument and its public enclosing lemma may share a map entry. Neither graph consistency nor reachability checks the meaning of an English sentence. No unproved geometric hypothesis occurs in the final Lean type. Independent review of the exposition and of the match to the original conjecture is still warranted.
+The [graph](ROADMAP.md) orders the arguments above without a cycle. The [v0.3.0 traversal](Dependencies.lean) uses `import all` to read the proof bodies behind module boundaries. It follows declaration types and values from the public theorem. The [isolated judge statement](../PalomarChallenge.lean) is outside this proof graph. The [two comparisons](VERIFICATION.md) check the submission against that statement and the separate reference proof. Every name listed in the [map](THEOREM_MAP.md) occurs in that traversal. The direction of a manuscript arrow expresses a mathematical use, so a private subargument and its public enclosing lemma may share a map entry. Neither graph consistency nor reachability checks the meaning of an English sentence. No unproved geometric hypothesis occurs in the final Lean type. Independent review of the exposition and of the match to the original conjecture is still warranted.

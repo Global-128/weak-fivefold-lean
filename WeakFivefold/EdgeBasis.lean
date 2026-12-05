@@ -1,4 +1,8 @@
-import WeakFivefold.RingParameters
+module
+
+public import WeakFivefold.RingParameters
+
+@[expose] public section
 
 /-! Two explicit orthogonal changes of coordinates for an oriented edge. -/
 noncomputable section

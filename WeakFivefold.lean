@@ -1,61 +1,63 @@
-import WeakFivefold.Active
-import WeakFivefold.Align
-import WeakFivefold.Azimuth
-import WeakFivefold.BothRays
-import WeakFivefold.Branches
-import WeakFivefold.ChartCycle
-import WeakFivefold.ChartLabels
-import WeakFivefold.ColumnCharts
-import WeakFivefold.ColumnHeight
-import WeakFivefold.ColumnMatch
-import WeakFivefold.ColumnPairs
-import WeakFivefold.ColumnRings
-import WeakFivefold.Columns
-import WeakFivefold.ColumnShell
-import WeakFivefold.Cone
-import WeakFivefold.Contact
-import WeakFivefold.Coordinates
-import WeakFivefold.Cover
-import WeakFivefold.Cycle
-import WeakFivefold.Delone
-import WeakFivefold.Dimer
-import WeakFivefold.DimerAxial
-import WeakFivefold.DimerChart
-import WeakFivefold.DimerEnd
-import WeakFivefold.DimerEquator
-import WeakFivefold.DimerProjection
-import WeakFivefold.DimerRings
-import WeakFivefold.EdgeBasis
-import WeakFivefold.Equator
-import WeakFivefold.External
-import WeakFivefold.ExternalBound
-import WeakFivefold.ExternalFive
-import WeakFivefold.ExternalOrbit
-import WeakFivefold.ExternalSide
-import WeakFivefold.FiniteStar
-import WeakFivefold.FlagFrame
-import WeakFivefold.Hub
-import WeakFivefold.HubExclusion
-import WeakFivefold.Icosa
-import WeakFivefold.IcoSupport
-import WeakFivefold.MaxRing
-import WeakFivefold.Model
-import WeakFivefold.NearestFace
-import WeakFivefold.NoDimer
-import WeakFivefold.NoShort
-import WeakFivefold.Packing
-import WeakFivefold.Pairs
-import WeakFivefold.Radial
-import WeakFivefold.Receive
-import WeakFivefold.ReciprocalOrbit
-import WeakFivefold.Reciprocity
-import WeakFivefold.Reduction
-import WeakFivefold.RingAxial
-import WeakFivefold.RingEnd
-import WeakFivefold.RingParameters
-import WeakFivefold.Rotation
-import WeakFivefold.SitePentagon
-import WeakFivefold.Star
-import WeakFivefold.StarExtension
+module
+
+public import WeakFivefold.Active
+public import WeakFivefold.Align
+public import WeakFivefold.Azimuth
+public import WeakFivefold.BothRays
+public import WeakFivefold.Branches
+public import WeakFivefold.ChartCycle
+public import WeakFivefold.ChartLabels
+public import WeakFivefold.ColumnCharts
+public import WeakFivefold.ColumnHeight
+public import WeakFivefold.ColumnMatch
+public import WeakFivefold.ColumnPairs
+public import WeakFivefold.ColumnRings
+public import WeakFivefold.Columns
+public import WeakFivefold.ColumnShell
+public import WeakFivefold.Cone
+public import WeakFivefold.Contact
+public import WeakFivefold.Coordinates
+public import WeakFivefold.Cover
+public import WeakFivefold.Cycle
+public import WeakFivefold.Delone
+public import WeakFivefold.Dimer
+public import WeakFivefold.DimerAxial
+public import WeakFivefold.DimerChart
+public import WeakFivefold.DimerEnd
+public import WeakFivefold.DimerEquator
+public import WeakFivefold.DimerProjection
+public import WeakFivefold.DimerRings
+public import WeakFivefold.EdgeBasis
+public import WeakFivefold.Equator
+public import WeakFivefold.External
+public import WeakFivefold.ExternalBound
+public import WeakFivefold.ExternalFive
+public import WeakFivefold.ExternalOrbit
+public import WeakFivefold.ExternalSide
+public import WeakFivefold.FiniteStar
+public import WeakFivefold.FlagFrame
+public import WeakFivefold.Hub
+public import WeakFivefold.HubExclusion
+public import WeakFivefold.Icosa
+public import WeakFivefold.IcoSupport
+public import WeakFivefold.MaxRing
+public import WeakFivefold.Model
+public import WeakFivefold.NearestFace
+public import WeakFivefold.NoDimer
+public import WeakFivefold.NoShort
+public import WeakFivefold.Packing
+public import WeakFivefold.Pairs
+public import WeakFivefold.Radial
+public import WeakFivefold.Receive
+public import WeakFivefold.ReciprocalOrbit
+public import WeakFivefold.Reciprocity
+public import WeakFivefold.Reduction
+public import WeakFivefold.RingAxial
+public import WeakFivefold.RingEnd
+public import WeakFivefold.RingParameters
+public import WeakFivefold.Rotation
+public import WeakFivefold.SitePentagon
+public import WeakFivefold.Star
+public import WeakFivefold.StarExtension
 
 /-! The geometric library and the three exhaustive case exclusions. -/

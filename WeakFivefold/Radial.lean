@@ -1,4 +1,8 @@
-import WeakFivefold.Hub
+module
+
+public import WeakFivefold.Hub
+
+@[expose] public section
 
 /-! B4. A reciprocal radial step at each vertex produces a pair of nearby
 centers. All distances retain the off-axis scale. -/

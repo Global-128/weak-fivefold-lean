@@ -1,5 +1,9 @@
-import WeakFivefold.Columns
-import WeakFivefold.Azimuth
+module
+
+public import WeakFivefold.Columns
+public import WeakFivefold.Azimuth
+
+@[expose] public section
 
 /-! The matched-pair obstruction in C3, in the original physical scale. -/
 

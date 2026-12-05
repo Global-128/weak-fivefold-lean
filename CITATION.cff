@@ -7,10 +7,11 @@ title: "Local fivefold symmetry in three-dimensional Delone sets"
 authors:
   - name: "weak-fivefold-lean project"
 type: software
-version: "0.2.0"
+license: Apache-2.0
+version: "0.3.0"
 date-released: "2026-12-06"
 repository-code: "https://github.com/Global-128/weak-fivefold-lean"
-url: "https://github.com/Global-128/weak-fivefold-lean/tree/v0.2.0"
+url: "https://github.com/Global-128/weak-fivefold-lean/tree/v0.3.0"
 keywords:
   - Delone sets
   - discrete geometry

@@ -1,5 +1,9 @@
-import WeakFivefold.ColumnMatch
-import WeakFivefold.ColumnPairs
+module
+
+public import WeakFivefold.ColumnMatch
+public import WeakFivefold.ColumnPairs
+
+@[expose] public section
 
 /-! The unit-shell classification and the last positive-height reduction
 on two-sided columns. -/

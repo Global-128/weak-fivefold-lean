@@ -1,4 +1,8 @@
-import WeakFivefold.ColumnRings
+module
+
+public import WeakFivefold.ColumnRings
+
+@[expose] public section
 
 /-! In the equatorial case both endpoints of a ring side produce a short
 match on the other endpoint's column. Their axial distances agree. This

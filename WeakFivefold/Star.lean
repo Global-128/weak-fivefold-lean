@@ -1,4 +1,8 @@
-import WeakFivefold.Dimer
+module
+
+public import WeakFivefold.Dimer
+
+@[expose] public section
 
 /-! Propagation of the dimer-midpoint stars in E3. -/
 noncomputable section

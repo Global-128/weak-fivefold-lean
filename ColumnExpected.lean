@@ -1,9 +1,13 @@
-import WeakFivefold.ColumnCharts
+module
+
+public import WeakFivefold.ColumnCharts
+
+@[expose] public section
 
 /-! Independent statements and proof assembly for C1 and the resulting
 two-case equivalence. This file does not import the candidate or Reduction. -/
 namespace Fivefold
-open Coordinates Cycle
+open Fivefold.Coordinates Fivefold.Cycle
 
 theorem Model.no_both_rays (M : Model) : ¬ M.BothRays := by
   intro both

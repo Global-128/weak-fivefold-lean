@@ -1,6 +1,10 @@
-import WeakFivefold.ColumnShell
-import WeakFivefold.Contact
-import WeakFivefold.Cone
+module
+
+public import WeakFivefold.ColumnShell
+public import WeakFivefold.Contact
+public import WeakFivefold.Cone
+
+@[expose] public section
 
 /-! Exact directional support of the twelve-point configuration. The proof
 uses the two opposite horizontal pentagons and the two poles. -/

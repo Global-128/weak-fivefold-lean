@@ -1,4 +1,8 @@
-import WeakFivefold.Model
+module
+
+public import WeakFivefold.Model
+
+@[expose] public section
 
 /-! Exhaustion of the short-edge cases, without changing the target. -/
 noncomputable section

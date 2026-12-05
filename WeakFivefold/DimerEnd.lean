@@ -1,8 +1,12 @@
-import WeakFivefold.Active
-import WeakFivefold.SitePentagon
-import WeakFivefold.DimerEquator
-import WeakFivefold.DimerChart
-import WeakFivefold.Contact
+module
+
+public import WeakFivefold.Active
+public import WeakFivefold.SitePentagon
+public import WeakFivefold.DimerEquator
+public import WeakFivefold.DimerChart
+public import WeakFivefold.Contact
+
+@[expose] public section
 
 /-! The exceptional endpoint belongs to the reverse ring only. The chosen
 ring has strictly positive excess unless all unit rings have unit sides. -/

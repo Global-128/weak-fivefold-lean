@@ -3,7 +3,9 @@ from pathlib import Path
 import hashlib, json, re, os, sys, subprocess, argparse
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
-PIN = "6ef450dba8ad01f6f776b688c9c086b2b4b3786bfe7da418514a899dd4415b8a"
+PIN = "aa83c87b6c62b537761be8e3793903a10e0e8b728703362f4e1be12edecfd2e2"
+LEGACY_PIN = "6ef450dba8ad01f6f776b688c9c086b2b4b3786bfe7da418514a899dd4415b8a"
+JUDGE_SUFFIX = '\n/-- The statement for the Palomar judge only. No solution imports this file.\nThe radius is exact, the clusters are closed and every center is quantified. -/\ntheorem Fivefold.weak_fivefold : Fivefold.WeakFivefold := by\n  sorry\n'
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 TARGET = "Fivefold.weak_fivefold"
 
@@ -21,12 +23,25 @@ def check_sources():
     data = Path("Challenge.lean").read_bytes().replace(b"\r\n",b"\n")
     demand(hashlib.sha256(data).hexdigest()==PIN, "frozen Challenge.lean changed")
     config = json.loads(Path("comparator.json").read_text())
-    demand(config == dict(challenge_module="Reference",solution_module="Solution",
+    demand(config == dict(challenge_module="PalomarChallenge",solution_module="Solution",
         theorem_names=[TARGET],definition_names=[],permitted_axioms=["propext","Classical.choice","Quot.sound"]),
         "unexpected comparator configuration")
-    for p in [*source_files(), *sorted(Path(".").glob("*.lean"))]:
+    # Undo only the module-system header. The original mathematical text
+    # and imports must reproduce the v0.2.0 digest byte for byte.
+    legacy = data.removeprefix(b"module\n\n").replace(b"public import ", b"import ")
+    legacy = legacy.replace(b"\n@[expose] public section\n", b"", 1)
+    demand(hashlib.sha256(legacy).hexdigest()==LEGACY_PIN, "mathematical statement drift")
+    judge = Path("PalomarChallenge.lean")
+    demand(judge.read_text(encoding="utf8") == data.decode() + JUDGE_SUFFIX,
+           "isolated judge must exactly mirror the frozen statement")
+    reference = json.loads(Path("comparator-reference.json").read_text())
+    demand(reference == dict(config, challenge_module="Reference"), "reference drift")
+    for p in [*source_files(), *sorted(Path(".").glob("*.lean")), *Path("docs").rglob("*.lean")]:
+        if p == judge:
+            continue
         if not p.exists() and p.name=="Axioms.lean": continue
         s = p.read_text(encoding="utf8")
+        demand("PalomarChallenge" not in s, f"judge dependency in {p}")
         # A source hygiene check. Kernel dependency reports are checked separately.
         bad = re.search(r"\b(sorry|admit|axiom|sorryAx|native_decide|unsafe|implemented_by|extern)\b",s)
         demand(not bad,f"forbidden token in {p}: {bad.group() if bad else ''}")
@@ -73,7 +88,7 @@ def main():
     check_sources()
     names=theorem_names()
     has_sol=Path("Solution.lean").is_file()
-    head="import WeakFivefold\n"+("import Solution\n" if has_sol else "")
+    head="module\n\nimport WeakFivefold\n"+("import Solution\n" if has_sol else "")
     content=head+"\n#print Fivefold.WeakFivefold\n"+"".join("#print axioms "+n+"\n" for n in names)
     if args.regenerate:
         Path("Axioms.lean").write_text(content,encoding="utf8",newline="\n")
@@ -104,7 +119,10 @@ def main():
     demand("import Solution" not in trusted,"reference must not import the submission")
     run(["lake","env","lean","Reference.lean"],out/"reference.log")
     check_report((out/"reference.log").read_text(encoding="utf8"), [TARGET])
+    run(["lake","comparator","--config=comparator-reference.json"],out/"comparison-reference.log")
     run(["lake","comparator","--config=comparator.json"],out/"comparator.log")
+    report["reference_comparison"]="passed"
+    report["challenge_module"]="PalomarChallenge"
     report["comparator"]="passed"
     save()
 if __name__=="__main__": main()

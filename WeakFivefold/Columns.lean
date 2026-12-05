@@ -1,4 +1,8 @@
-import WeakFivefold.Branches
+module
+
+public import WeakFivefold.Branches
+
+@[expose] public section
 
 /-! Propagation and covering of the supporting lines in the two-ray case. -/
 noncomputable section

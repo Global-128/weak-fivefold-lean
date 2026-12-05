@@ -1,10 +1,14 @@
-import Challenge
-import Mathlib.Data.Set.Finite.Lemmas
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Challenge
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Delone geometry before rescaling. The infimum and supremum in Challenge are
 real infimum and supremum, so boundedness and nonemptiness are proved explicitly. -/

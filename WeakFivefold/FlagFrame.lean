@@ -1,4 +1,8 @@
-import WeakFivefold.StarExtension
+module
+
+public import WeakFivefold.StarExtension
+
+@[expose] public section
 
 /-! Put the two dimer midpoints on a horizontal coordinate axis. -/
 noncomputable section

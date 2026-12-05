@@ -1,6 +1,10 @@
-import WeakFivefold.Dimer
-import WeakFivefold.ChartCycle
-import WeakFivefold.Packing
+module
+
+public import WeakFivefold.Dimer
+public import WeakFivefold.ChartCycle
+public import WeakFivefold.Packing
+
+@[expose] public section
 
 /-! Quantitative separation for unpaired rings in the two-ray case, at
 the original scale. Only the last step uses the signed chart coordinates. -/

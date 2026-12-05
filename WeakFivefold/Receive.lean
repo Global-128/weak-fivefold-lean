@@ -1,4 +1,8 @@
-import WeakFivefold.Dimer
+module
+
+public import WeakFivefold.Dimer
+
+@[expose] public section
 
 /-! B7. An out-degree-one map of uniformly bounded step cannot have at
 least two preimages at every vertex. The counting balls have maximal

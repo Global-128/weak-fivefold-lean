@@ -1,5 +1,9 @@
-import WeakFivefold.DimerProjection
-import WeakFivefold.ColumnHeight
+module
+
+public import WeakFivefold.DimerProjection
+public import WeakFivefold.ColumnHeight
+
+@[expose] public section
 
 /-! Equatorial dimer geometry. Both directions of a pentagonal side
 would require the partner length to be shorter than the active-ring bound. -/

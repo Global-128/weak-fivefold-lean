@@ -1,4 +1,7 @@
-import Solution
+module
+
+import all Solution
+
 #print axioms Fivefold.weak_fivefold
 #print Fivefold.weak_fivefold
 example :

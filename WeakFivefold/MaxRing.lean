@@ -1,5 +1,9 @@
-import WeakFivefold.RingAxial
-import WeakFivefold.Cycle
+module
+
+public import WeakFivefold.RingAxial
+public import WeakFivefold.Cycle
+
+@[expose] public section
 
 /-! Incidence and orientation of the two sides at a maximal ring vertex. -/
 noncomputable section

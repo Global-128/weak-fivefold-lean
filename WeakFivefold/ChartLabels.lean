@@ -1,4 +1,8 @@
-import WeakFivefold.Align
+module
+
+public import WeakFivefold.Align
+
+@[expose] public section
 
 /-! Turn the two half-plane choices into a labeled coordinate chart without
 choosing the same local orientation independently at every vertex. -/

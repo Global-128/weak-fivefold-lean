@@ -1,4 +1,8 @@
-import WeakFivefold.MaxRing
+module
+
+public import WeakFivefold.MaxRing
+
+@[expose] public section
 
 /-! A direct maximum-side argument. The two incident edges do not need
 to be assigned to different rings. Their sum selects a hemisphere,

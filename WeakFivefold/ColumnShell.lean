@@ -1,4 +1,8 @@
-import WeakFivefold.ColumnHeight
+module
+
+public import WeakFivefold.ColumnHeight
+
+@[expose] public section
 
 /-! A spherical shell on two-sided columns meets at most two off-axis
 pentagons. A low site forces all other orbits to pass through a single

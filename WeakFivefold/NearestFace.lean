@@ -1,5 +1,9 @@
-import WeakFivefold.External
-import WeakFivefold.RingAxial
+module
+
+public import WeakFivefold.External
+public import WeakFivefold.RingAxial
+
+@[expose] public section
 
 /-! B6. Two nearest sites in a second icosahedron are adjacent. We use
 the midpoint of the two sites and support at the exact inradius. -/

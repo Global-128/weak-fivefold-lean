@@ -1,0 +1,11 @@
+Resolving dependencies
+Building ColumnExpected
+✔ [5074/5076] Built ColumnExpected (1.0s)
+Build completed successfully (5076 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Fivefold.Model.no_both_rays, Fivefold.two_case_equivalence, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ColumnExpected
+Building WeakFivefold.BothRays
+Build completed successfully (5077 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Fivefold.Model.no_both_rays, Fivefold.two_case_equivalence, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from WeakFivefold.BothRays
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

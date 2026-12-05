@@ -1,5 +1,9 @@
-import WeakFivefold.Azimuth
-import Mathlib.Tactic.FieldSimp
+module
+
+public import WeakFivefold.Azimuth
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! A2, packing part. Three rational bins in normalized height replace the
 polar-angle packing argument. The proof works in the actual cluster, at scale d. -/

@@ -1,0 +1,12 @@
+{
+  "theorem": "Fivefold.weak_fivefold",
+  "challenge_sha256": "aa83c87b6c62b537761be8e3793903a10e0e8b728703362f4e1be12edecfd2e2",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "nanoda": "nanoda_bin 0.4.17",
+  "nanoda_sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+  "comparator": "passed",
+  "accepted_by": [
+    "nanoda",
+    "Lean default kernel"
+  ]
+}

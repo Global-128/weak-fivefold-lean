@@ -1,5 +1,69 @@
+module
+
 import Lean
-import Solution
+-- Import the implementation of every proof module so the traversal sees proof bodies.
+import all Challenge
+import all WeakFivefold.Active
+import all WeakFivefold.Align
+import all WeakFivefold.Azimuth
+import all WeakFivefold.BothRays
+import all WeakFivefold.Branches
+import all WeakFivefold.ChartCycle
+import all WeakFivefold.ChartLabels
+import all WeakFivefold.ColumnCharts
+import all WeakFivefold.ColumnHeight
+import all WeakFivefold.ColumnMatch
+import all WeakFivefold.ColumnPairs
+import all WeakFivefold.ColumnRings
+import all WeakFivefold.Columns
+import all WeakFivefold.ColumnShell
+import all WeakFivefold.Cone
+import all WeakFivefold.Contact
+import all WeakFivefold.Coordinates
+import all WeakFivefold.Cover
+import all WeakFivefold.Cycle
+import all WeakFivefold.Delone
+import all WeakFivefold.Dimer
+import all WeakFivefold.DimerAxial
+import all WeakFivefold.DimerChart
+import all WeakFivefold.DimerEnd
+import all WeakFivefold.DimerEquator
+import all WeakFivefold.DimerProjection
+import all WeakFivefold.DimerRings
+import all WeakFivefold.EdgeBasis
+import all WeakFivefold.Equator
+import all WeakFivefold.External
+import all WeakFivefold.ExternalBound
+import all WeakFivefold.ExternalFive
+import all WeakFivefold.ExternalOrbit
+import all WeakFivefold.ExternalSide
+import all WeakFivefold.FiniteStar
+import all WeakFivefold.FlagFrame
+import all WeakFivefold.Hub
+import all WeakFivefold.HubExclusion
+import all WeakFivefold.Icosa
+import all WeakFivefold.IcoSupport
+import all WeakFivefold.MaxRing
+import all WeakFivefold.Model
+import all WeakFivefold.NearestFace
+import all WeakFivefold.NoDimer
+import all WeakFivefold.NoShort
+import all WeakFivefold.Packing
+import all WeakFivefold.Pairs
+import all WeakFivefold.Radial
+import all WeakFivefold.Receive
+import all WeakFivefold.ReciprocalOrbit
+import all WeakFivefold.Reciprocity
+import all WeakFivefold.Reduction
+import all WeakFivefold.RingAxial
+import all WeakFivefold.RingEnd
+import all WeakFivefold.RingParameters
+import all WeakFivefold.Rotation
+import all WeakFivefold.SitePentagon
+import all WeakFivefold.Star
+import all WeakFivefold.StarExtension
+import all WeakFivefold
+import all Solution
 
 /-! Read-only audit of the loaded declarations. This file is outside the proof imports. -/
 open Lean

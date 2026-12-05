@@ -18,7 +18,7 @@ def require(x,msg):
 def main():
     with tempfile.TemporaryDirectory() as temp:
         work=Path(temp)
-        for p in verify.source_files()+[Path("comparator.json"),Path("Axioms.lean"),Path("scripts/verify.py")]:
+        for p in verify.source_files()+[Path("comparator.json"),Path("comparator-reference.json"),Path("PalomarChallenge.lean"),Path("Axioms.lean"),Path("scripts/verify.py")]:
             dst=work/p
             dst.parent.mkdir(exist_ok=True,parents=True)
             shutil.copyfile(root/p,dst)
@@ -31,6 +31,16 @@ def main():
             require(original!=src.read_bytes(),"boundary mutation missing")
             reject("strict instead of closed cluster",verify.check_sources)
             src.write_bytes(original)
+            judge = Path("PalomarChallenge.lean")
+            expected = judge.read_bytes()
+            judge.write_bytes(expected.replace(b"Fivefold.WeakFivefold :=",b"True :="))
+            reject("registration theorem changed", verify.check_sources)
+            judge.write_bytes(expected)
+            sol = Path("Solution.lean")
+            saved = sol.read_bytes()
+            sol.write_bytes(b"import PalomarChallenge\n" + saved)
+            reject("imported registration stub", verify.check_sources)
+            sol.write_bytes(saved)
             inventory=Path("Axioms.lean")
             inventory.write_text(inventory.read_text(encoding="utf8")+"\n",encoding="utf8")
             r=subprocess.run([sys.executable,"scripts/verify.py"],text=True,capture_output=True)
@@ -41,6 +51,6 @@ def main():
             reject("missing report",lambda: verify.check_report("",["T"]))
         finally:
             os.chdir(root)
-    print("All four negative controls passed.")
+    print("All six negative controls passed.")
 
 if __name__=="__main__": main()

@@ -49,27 +49,36 @@ def main():
     require(cff["url"].endswith("/tree/v" + cff["version"]), "Citation version mismatch")
     require(cff["url"] in read("CITATION.bib"), "BibTeX and CFF refer to different editions")
     require(read("paper/Front.md").startswith("# " + cff["title"] + "\n"), "Title mismatch")
-    require("license" not in cff and "license-url" not in cff and
-            spec["project"]["license"] == "No new license granted. See RIGHTS.md.",
-            "Review rights documentation before changing license metadata")
-    for key in ("manuscript_map", "dependency_graph", "expanded_statement", "deviations", "rotation_check"):
-        require((ROOT / spec["alignment"][key]).is_file(), f"Missing alignment file for {key}")
-    for source in spec["sources"]:
-        if source["type"] == "original-proof":
-            require((ROOT / source["id"]).is_file(), "Missing manuscript")
+    require(cff.get("license") == spec["project"]["license"] == "Apache-2.0",
+            "Inconsistent license metadata")
+    require(hashlib.sha256((ROOT / "LICENSE").read_bytes()).hexdigest() ==
+            "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+            "Apache-2.0 text changed")
+    require(spec["project"]["responsible_maintainers"] == ["Global-128"],
+            "Review maintainer attribution")
+    for key, name in spec["alignment"].items():
+        if key not in {"namespace", "statements"}:
+            require((ROOT / name).is_file(), f"Missing alignment file for {key}")
+    require(spec["sources"][1]["type"] == "paper" and
+            spec["sources"][1]["relationship"] == "formalizes", "Check the source edition")
     result, = spec["status"]["main_results"]
     config = json.loads(read(result["comparator_config"]))
     require([result["declaration"]] == config["theorem_names"], "Incorrect theorem")
     require("theorem " + result["declaration"] + " :" in read(result["file"]), "Declaration missing")
     require(set(result["axioms"]) == set(config["permitted_axioms"]) ==
             set(spec["status"]["axioms"]), "Inconsistent axiom metadata")
-    rows = read("verification/certified/sources.sha256").splitlines()
-    require(len(rows) == 77, "Incomplete proof input inventory")
+    rows = read("verification/v0.3.0/sources.sha256").splitlines()
+    expected = {p.relative_to(ROOT).as_posix() for pattern in [
+        "*.lean", "WeakFivefold/**/*.lean", "docs/*.lean", "scripts/*.py", "docs/*.py",
+        "comparator*.json", "lean-toolchain", "lake-manifest.json", "lakefile.toml"
+    ] for p in ROOT.glob(pattern)}
+    require(len(rows) == len(expected) and
+            {row.split(maxsplit=1)[1] for row in rows} == expected, "Proof manifest incomplete")
     for row in rows:
         digest, path = row.split(maxsplit=1)
         require(hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest,
                 f"Proof input differs from the recorded edition: {path}")
-    print("Citation, manuscript, formalization, rights and 77 proof inputs agree.")
+    print(f"Metadata, rights, manuscript and {len(rows)} proof inputs agree.")
 
 
 if __name__ == "__main__":

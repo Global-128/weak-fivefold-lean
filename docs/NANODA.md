@@ -1,10 +1,11 @@
 # Recheck the main theorem with nanoda
 
-The recorded [local result](../verification/certified-nanoda/result.json)
-and [Comparator transcript](../verification/certified-nanoda/comparator.log)
-show acceptance by nanoda 0.4.17 and Lean 4.36.0 on x86-64 Linux under WSL 2.
-This run reused an isolated copy of the earlier build after checking all
-77 entries in the [input manifest](../verification/certified/sources.sha256).
+The v0.3.0 [machine report](../verification/v0.3.0/nanoda/result.json)
+and [transcript](../verification/v0.3.0/nanoda/comparator.log) record the
+acceptance of the solution by Lean 4.36.0 and nanoda 0.4.17 on x86-64 Linux.
+The [source manifest](../verification/v0.3.0/sources.sha256)
+identifies the inputs for this edition. The older `certified-nanoda` directory
+records a run against the shared geometric reference in v0.2.0.
 
 On Linux, follow the [verification guide](VERIFICATION.md) through the full
 sandboxed run. From the same project root, run
@@ -44,13 +45,19 @@ logs remain available. A missing checker or failed sandbox is a failed run.
 [Lake's implementation for Lean 4.36.0](https://github.com/leanprover/lean4/blob/v4.36.0/src/lake/Lake/CLI/Check.lean)
 exports the solution inside the sandbox. Both the separately implemented
 [nanoda checker](https://github.com/ammkrn/nanoda_lib) and Lean's kernel check
-that export. Comparator checks the statement against `Reference` and enforces
-the allowed axioms. The [full verification](VERIFICATION.md) separately audits
-all public theorem and lemma dependencies. The additional kernel check
-covers the export rooted at `Fivefold.weak_fivefold`.
+that export. Comparator compares the solution with the [isolated judge
+statement](../PalomarChallenge.lean). The judge's single deliberate `sorry`
+defines the expected type in a separate environment. It cannot be used to
+prove the submitted theorem. Only `propext`, `Classical.choice` and
+`Quot.sound` are permitted as dependencies of the solution.
 
-Both kernels rely on the same exporter and on the chosen statement. The
-reference and solution share geometric lemmas. A reader still needs to
-[compare the statement with the conjecture](STATEMENT.md) and review the
-manuscript. The executable digest identifies the binary used in a run.
-It does not establish the integrity of the toolchain supply chain.
+This replay covers the export rooted at `Fivefold.weak_fivefold`. The
+[full verification](VERIFICATION.md) separately checks the inventory and
+compares the proof against [Reference.lean](../Reference.lean), which shares
+geometric lemmas with the solution. The additional kernel does not supply
+an independent derivation of those lemmas.
+
+Both kernels rely on the same exporter and the chosen statement. A reader
+still needs to [compare the statement with the conjecture](STATEMENT.md)
+and review the manuscript. The executable digest identifies the binary used
+in a run. It does not establish the integrity of the toolchain supply chain.

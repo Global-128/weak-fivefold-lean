@@ -1,4 +1,8 @@
-import WeakFivefold.FiniteStar
+module
+
+public import WeakFivefold.FiniteStar
+
+@[expose] public section
 
 /-! A local matching propagates under two explicit isometries. Only finitely
 many applications are used. There is no assumption about a global symmetry. -/
@@ -53,7 +57,7 @@ theorem rotate_site (hx : M.Partners (F x) (F y)) (ax : Axial x) (ay : Axial y)
     rw [T.dist_eq,dist_turn_eq_chord_mul_radius,rad]
   have hu' : M.UnitSite (T p) := (M.realizes_unit hg hk _).mpr ⟨hp,hu⟩
   suffices ht' : M.UnitSite (T (turn p)) from ((M.realizes_unit hg hk _).mp ht').1
-  rcases (show 0 ≤ ringRadius (T p) from Real.sqrt_nonneg _) with h|h
+  rcases lt_or_eq_of_le (show 0 ≤ ringRadius (T p) from Real.sqrt_nonneg _) with h|h
   · rcases adjacent_choice h hz ht hd with e|e
     · rw [e]; exact M.unit_rotate hu' 1
     · rw [e]; exact M.unit_rotate hu' 4

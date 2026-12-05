@@ -1,5 +1,5 @@
 name = "weakfivefold"
-version = "0.1.0"
+version = "0.3.0"
 defaultTargets = ["Challenge", "WeakFivefold", "Solution", "Reference"]
 [leanOptions]
 autoImplicit = false
@@ -26,3 +26,6 @@ name = "ReductionExpected"
 
 [[lean_lib]]
 name = "ColumnExpected"
+
+[[lean_lib]]
+name = "PalomarChallenge"

@@ -1,6 +1,10 @@
-import WeakFivefold.Icosa
-import WeakFivefold.Star
-import WeakFivefold.ColumnHeight
+module
+
+public import WeakFivefold.Icosa
+public import WeakFivefold.Star
+public import WeakFivefold.ColumnHeight
+
+@[expose] public section
 
 /-! The contact graph of a unit-sided shell and the extension of a two-edge
 path by the affine pentagon identity. -/

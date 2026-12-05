@@ -1,7 +1,11 @@
-import Challenge
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Dynamics.PeriodicPts.Defs
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Challenge
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Dynamics.PeriodicPts.Defs
+public import Mathlib.Tactic.LinearCombination
+
+public section
 
 /-!
 # Check the coordinate interpretation of the frozen rotation

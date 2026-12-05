@@ -1,7 +1,11 @@
-import Challenge
-import WeakFivefold.NoShort
-import WeakFivefold.NoDimer
-import WeakFivefold.BothRays
+module
+
+public import Challenge
+public import WeakFivefold.NoShort
+public import WeakFivefold.NoDimer
+public import WeakFivefold.BothRays
+
+@[expose] public section
 
 /-- Direct assembly from a hypothetical bad point and the three case exclusions. -/
 theorem Fivefold.weak_fivefold : Fivefold.WeakFivefold := by

@@ -13,7 +13,7 @@ args.log.parent.mkdir(parents=True, exist_ok=True)
 verify.check_sources()
 source = Path("docs/RotationCheck.lean")
 text = source.read_text(encoding="utf8")
-imports = re.findall(r"^import (.+)$", text, re.M)
+imports = re.findall(r"^(?:public )?import (.+)$", text, re.M)
 verify.demand("Challenge" in imports and all(
     name == "Challenge" or name.startswith("Mathlib.") for name in imports
 ), "The rotation check should depend only on the statement and Mathlib")

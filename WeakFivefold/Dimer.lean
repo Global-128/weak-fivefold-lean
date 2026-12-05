@@ -1,5 +1,9 @@
-import WeakFivefold.Azimuth
-import WeakFivefold.Pairs
+module
+
+public import WeakFivefold.Azimuth
+public import WeakFivefold.Pairs
+
+@[expose] public section
 
 /-! Local pairing in the original scale. The sign of the distinguished axis
 is fixed by the unique short point, independently of the chosen frame. -/

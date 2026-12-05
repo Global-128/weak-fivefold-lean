@@ -1,5 +1,9 @@
-import WeakFivefold.SitePentagon
-import WeakFivefold.Equator
+module
+
+public import WeakFivefold.SitePentagon
+public import WeakFivefold.Equator
+
+@[expose] public section
 
 /-! Exclusion of the entire two-sided short-edge branch. -/
 noncomputable section

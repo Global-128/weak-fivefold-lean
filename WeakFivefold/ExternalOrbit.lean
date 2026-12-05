@@ -1,5 +1,9 @@
-import WeakFivefold.External
-import WeakFivefold.Receive
+module
+
+public import WeakFivefold.External
+public import WeakFivefold.Receive
+
+@[expose] public section
 
 /-! Projection bounds and the incidence count for nearest exterior orbits. -/
 noncomputable section

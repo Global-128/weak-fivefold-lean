@@ -1,4 +1,8 @@
-import WeakFivefold.EdgeBasis
+module
+
+public import WeakFivefold.EdgeBasis
+
+@[expose] public section
 
 /-! Determine the azimuth of a second oriented axis from one auxiliary point. -/
 noncomputable section

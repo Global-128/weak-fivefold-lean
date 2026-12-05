@@ -1,5 +1,9 @@
-import WeakFivefold.Cover
-import WeakFivefold.Dimer
+module
+
+public import WeakFivefold.Cover
+public import WeakFivefold.Dimer
+
+@[expose] public section
 
 /-! Incidences of the unit shell with a second sphere in the case with no
 short neighbors.  Two signs suffice to distinguish points without poles. -/

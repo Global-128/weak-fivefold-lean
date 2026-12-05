@@ -1,5 +1,9 @@
-import WeakFivefold.Cover
-import WeakFivefold.Dimer
+module
+
+public import WeakFivefold.Cover
+public import WeakFivefold.Dimer
+
+@[expose] public section
 
 /-! Visibility of unit-ring sides in the isolated dimer case, at the
 physical scale of the coordinate model. -/

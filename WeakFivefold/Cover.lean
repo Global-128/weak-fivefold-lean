@@ -1,5 +1,9 @@
-import WeakFivefold.Branches
-import WeakFivefold.Packing
+module
+
+public import WeakFivefold.Branches
+public import WeakFivefold.Packing
+
+@[expose] public section
 
 /-! The farthest point of the closed Voronoi cell admits at least four
 distinct nearest sites in dimension three. We use no generic position

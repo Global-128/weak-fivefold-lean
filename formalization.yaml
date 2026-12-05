@@ -1,31 +1,36 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 version: "v0.4"
 project:
-  name: "weak-fivefold-lean"
+  name: "Local fivefold symmetry in three-dimensional Delone sets"
   description: >-
     In a three-dimensional Delone set whose pointed closed clusters of radius
     twice the exact covering radius are mutually congruent, no such cluster
     has a fivefold axis through its center.
-  authors: ["AI assistants and cooperating agents (see CONTRIBUTIONS.md)"]
-  license: "No new license granted. See RIGHTS.md."
+  # This is the citation label for the deposit. It is not a human author.
+  # Do not submit to Palomar without a qualifying human formalization author.
+  authors: ["weak-fivefold-lean project"]
+  responsible_maintainers: ["Global-128"]
+  license: "Apache-2.0"
 sources:
   - title: "Local Groups in Delone Sets"
     authors: ["Nikolay Dolbilin"]
     id: "https://arxiv.org/abs/2011.00558"
-    type: "preprint"
+    type: "paper"
     location: "Section 2, Conjecture 3, page 4"
     relationship: "other"
     note: "Source of the conjecture. No authorship or endorsement of this solution is attributed to the proposer."
   - title: "Local fivefold symmetry in three-dimensional Delone sets"
-    id: "paper/weak-fivefold.pdf"
-    type: "original-proof"
+    id: "https://github.com/Global-128/weak-fivefold-lean/blob/f54326ccb583eabb34fc5587d115f65422095a21/paper/weak-fivefold.pdf"
+    type: "paper"
     location: "Main theorem and Chapters A through G"
     relationship: "formalizes"
-    note: "The companion manuscript was revised to follow the Lean arguments. Priority has not been established."
+    note: "This project ports the formalization accompanying the v0.2.0 paper. The paper itself was aligned with the proof. Priority is unestablished."
 classification:
   arxiv: ["math.MG"]
+  msc2020: ["52C17"]
 status:
   scope: "The main theorem, with no geometric premises beyond the frozen statement in Challenge.lean."
+  # Excludes one deliberate question-only placeholder, as specified by v0.4.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -47,7 +52,11 @@ automation:
       prompting_notes: >-
         Freeze the statement, prove it without placeholders or extra axioms,
         test the build and comparison, and revise the English text to follow the actual proof.
-  notes: "Historical per-run model identifiers, wall time and compute cost are not reliably recorded."
+  notes: >-
+    Global-128 initiated, organized and specified acceptance criteria for this project
+    and maintains it. AI assistants developed the argument, wrote and ported the Lean
+    proofs, prepared the manuscript and ran the verification. No human formalization
+    author is claimed. Historical model identifiers, time and cost are incomplete.
 fidelity:
   divergences: >-
     The rotation uses a coordinate frame and an explicit matrix. Equivalence
@@ -69,3 +78,14 @@ alignment:
   expanded_statement: docs/ExpandedTarget.lean
   deviations: DEVIATIONS.md
   rotation_check: docs/RotationCheck.lean
+  registration_challenge: PalomarChallenge.lean
+  separate_reference: Reference.lean
+  manuscript: paper/weak-fivefold.pdf
+  priority: PRIORITY.md
+registry_readiness:
+  status: "Not submitted"
+  limitation: >-
+    The project label is not a human author. Palomar requires human authorship
+    of the formalization. The current credit record does not establish it.
+    The single placeholder in PalomarChallenge.lean states the task for the
+    judge and is outside every solution and reference proof.

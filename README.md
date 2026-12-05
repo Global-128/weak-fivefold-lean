@@ -1,6 +1,6 @@
 # Local fivefold symmetry in three-dimensional Delone sets
 
-**Public research draft 0.2.0 · 6 December 2026**
+**Public research draft 0.3.0 · 6 December 2026**
 
 [![Formal verification on main](https://github.com/Global-128/weak-fivefold-lean/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Global-128/weak-fivefold-lean/actions/workflows/verify.yml?query=branch%3Amain)
 
@@ -11,6 +11,8 @@ Independent human review of the mathematics and the translation into Lean is pen
 For a Delone set in Euclidean three-space, let R be its exact covering radius. Suppose all closed clusters of radius 2R are congruent by ambient isometries taking their centers to one another. The theorem excludes a fivefold rotation fixing the center of any such cluster. This is the statement of [Dolbilin’s Conjecture 3](https://arxiv.org/pdf/2011.00558#page=4).
 
 [English paper (PDF)](paper/weak-fivefold.pdf) · [Offline HTML](paper/weak-fivefold.html) · [Markdown](paper/weak-fivefold.md) · [Verification report](verification/REPORT.md)
+
+[Global-128](https://github.com/Global-128) initiated and organized the project, set its verification criteria and maintains the repository. The [priority investigation](PRIORITY.md) found no earlier proof in the sources searched. This finding is provisional. [Dolbilin’s 2024 survey](https://www.mathnet.ru/eng/tm4397) restates the question as Conjecture 7.1. Theorem 7.6 in that survey assumes congruence at 4R and excludes fivefold axes at 4R.
 
 ## Formal result
 
@@ -29,10 +31,12 @@ A hypothetical bad point yields one marked model and a positive least off-axis d
 | Short edges on both rays | [Model.no_both_rays](WeakFivefold/BothRays.lean) | A least-height pentagon contradicts the local projection and cycle constraints. |
 | Isolated pairs | [Model.no_dimer](WeakFivefold/NoDimer.lean) | Reciprocity and a finite midpoint estimate force unit-sided rings, which are incompatible with a short partner. |
 
-The recorded local Linux build and sandboxed full verification both returned 0. The [axiom inventory](verification/certified-full/axioms.log) covers 613 public theorems and lemmas including the main result. Its dependencies are confined to `propext`, `Classical.choice` and `Quot.sound`. The [expanded statement](docs/ExpandedTarget.lean) also accepts the theorem directly. The [reference](Reference.lean) uses the same geometric library with a separate case analysis.
+The recorded local Linux build and sandboxed full verification both returned 0. The [axiom inventory](verification/v0.3.0/full/axioms.log) covers 613 public theorems and lemmas including the main result. Its dependencies are confined to `propext`, `Classical.choice` and `Quot.sound`. The [expanded statement](docs/ExpandedTarget.lean) also accepts the theorem directly. The [reference](Reference.lean) uses the same geometric library with a separate case analysis.
+
+[PalomarChallenge.lean](PalomarChallenge.lean) is an isolated copy of the definitions with a single question-only `sorry`. The verifier checks the copy and rejects imports from this file into the proofs. The solution and reference have no placeholders. Comparator checks the solution against both the isolated question and the separate reference.
 
 A [second kernel check](docs/NANODA.md) of the same exported theorem was accepted by
-[nanoda and Lean](verification/certified-nanoda/result.json). Both kernels depend on
+[nanoda and Lean](verification/v0.3.0/nanoda/result.json). Both kernels depend on
 the chosen statement and the exporter. The two proof assemblies share geometric
 lemmas. The [statement audit](docs/STATEMENT.md) identifies what readers should
 check against the original conjecture.
@@ -40,7 +44,7 @@ check against the original conjecture.
 The [rotation check](docs/RotationCheck.lean) uses only the challenge and Mathlib.
 It verifies the angle, fixed axis, exact period off the axis and equivalence of
 the four generators (±72° and ±144°) in centered coordinates.
-Its [ten auxiliary results](verification/review/rotation.log) are counted separately.
+Its [ten auxiliary results](verification/v0.3.0/rotation.log) are counted separately.
 
 ## Reproduce from the repository root
 
@@ -78,9 +82,13 @@ A4 uses the sum of the two incident directions. C2 proves a covering bound by mo
 ## Cite and review this edition
 
 *Local fivefold symmetry in three-dimensional Delone sets*, weak-fivefold-lean project,
-public research draft 0.2.0 (6 December 2026). [Versioned deposit](https://github.com/Global-128/weak-fivefold-lean/tree/v0.2.0) · [BibTeX](CITATION.bib) · [Citation File Format](CITATION.cff) · [Formalization metadata](formalization.yaml).
+public research draft 0.3.0 (6 December 2026). [Versioned deposit](https://github.com/Global-128/weak-fivefold-lean/tree/v0.3.0) · [BibTeX](CITATION.bib) · [Citation File Format](CITATION.cff) · [Formalization metadata](formalization.yaml).
 
-The project name identifies the deposit. No individual mathematical author has been
-designated. This edition grants no new license. See [reuse and attribution](RIGHTS.md).
+The project name identifies the deposit. The original material in this edition is
+available under [Apache-2.0](LICENSE), subject to [third-party notices](NOTICE)
+and the [scope of the grant](RIGHTS.md). No human formalization author is claimed.
+The [Palomar readiness note](docs/PALOMAR.md) explains the remaining authorship
+requirement and the mechanical preflight. The project has not been submitted for registration.
+
 For corrections, please identify the edition, the relevant page or declaration and any
 supporting reference in a [review issue](https://github.com/Global-128/weak-fivefold-lean/issues/new?template=review.md).

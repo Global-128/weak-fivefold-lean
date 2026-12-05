@@ -1,5 +1,9 @@
-import WeakFivefold.Coordinates
-import WeakFivefold.Columns
+module
+
+public import WeakFivefold.Coordinates
+public import WeakFivefold.Columns
+
+@[expose] public section
 
 /-!
 Realization of directed edges by pairs of points in the five charts.

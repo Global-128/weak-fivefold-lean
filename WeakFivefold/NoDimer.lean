@@ -1,6 +1,10 @@
-import WeakFivefold.DimerEnd
-import WeakFivefold.HubExclusion
-import WeakFivefold.BothRays
+module
+
+public import WeakFivefold.DimerEnd
+public import WeakFivefold.HubExclusion
+public import WeakFivefold.BothRays
+
+@[expose] public section
 
 /-! Exclude the entire dimer branch, then isolate the remaining case. -/
 namespace Fivefold

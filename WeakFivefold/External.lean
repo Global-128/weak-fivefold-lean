@@ -1,6 +1,10 @@
-import WeakFivefold.HubExclusion
-import WeakFivefold.IcoSupport
-import WeakFivefold.Hub
+module
+
+public import WeakFivefold.HubExclusion
+public import WeakFivefold.IcoSupport
+public import WeakFivefold.Hub
+
+@[expose] public section
 
 /-! Nearest contacts between distinct single icosahedra. An exterior site
 in the common cluster is obtained by testing the outward polar ray. -/

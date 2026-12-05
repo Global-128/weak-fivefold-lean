@@ -1,5 +1,9 @@
-import WeakFivefold.Radial
-import WeakFivefold.IcoSupport
+module
+
+public import WeakFivefold.Radial
+public import WeakFivefold.IcoSupport
+
+@[expose] public section
 
 /-! B5. Exclusion of reciprocal radial contacts, double rings and dimers. -/
 noncomputable section

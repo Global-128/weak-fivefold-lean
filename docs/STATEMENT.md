@@ -1,8 +1,21 @@
 # Frozen problem and correspondence
 
-The source of truth is [Challenge.lean](../Challenge.lean). Its LF-normalized SHA-256 is
-`6ef450dba8ad01f6f776b688c9c086b2b4b3786bfe7da418514a899dd4415b8a`.
-The file imports Mathlib directly. It imports no project proof, geometric model, or case exclusions. The hash is checked before compilation in the verifier. The underlying paper is [Dolbilin, Local Groups in Delone Sets, Conjecture 3](https://arxiv.org/pdf/2011.00558#page=4).
+[Challenge.lean](../Challenge.lean) fixes the definitions used by the proof.
+Its only imports are from Mathlib. The source is [Dolbilin, *Local Groups in
+Delone Sets*, Conjecture 3](https://arxiv.org/pdf/2011.00558#page=4).
+
+The v0.3.0 module migration changed the header and import visibility.
+[The verifier](../scripts/verify.py) checks the current file and then
+reconstructs the v0.2.0 text by removing the module header, the
+`public` import modifiers and the exposed section declaration. It requires
+the reconstructed text to match the previous digest. The geometric
+definitions and quantified proposition are unchanged.
+
+| LF-normalized input | SHA-256 |
+|---|---|
+| [v0.2.0 definitions](https://github.com/Global-128/weak-fivefold-lean/blob/v0.2.0/Challenge.lean) | `6ef450dba8ad01f6f776b688c9c086b2b4b3786bfe7da418514a899dd4415b8a` |
+| [v0.3.0 definitions](../Challenge.lean) | `aa83c87b6c62b537761be8e3793903a10e0e8b728703362f4e1be12edecfd2e2` |
+| [v0.3.0 judge module](../PalomarChallenge.lean) | `16c06c9a994cb1f29a675a7ab024af25d8a8cc30b95f04827f399ae7ce7501f4` |
 
 ## Quantifiers and boundaries
 
@@ -36,14 +49,14 @@ proves that the fixed points are exactly the third axis, and gives minimal perio
 five for every off-axis point. For each of the four angles ±72° and ±144°,
 `generators_iff` proves that `HasFivefold` is equivalent to invariance of the
 original cluster under the corresponding rotation conjugated by a centered frame.
-[All ten auxiliary axiom queries](../verification/review/rotation.log) use only
+[All ten auxiliary axiom queries](../verification/v0.3.0/rotation.log) use only
 the three permitted axioms. These are checks of the coordinate formulation. The geometric
 interpretation of an arbitrary ambient frame still warrants human review.
 
 Run `lake env lean docs/RotationCheck.lean` from the project root, or use
 [the driver](../scripts/check_rotation.py) to check the axiom output as well.
-These auxiliary results are outside the original 613-entry inventory and are
-not additional hypotheses of the main theorem.
+The ten results are audited separately from the 613 library and solution queries.
+The main theorem assumes none of them.
 
 ## Reduction without changing the target
 
@@ -53,7 +66,26 @@ not additional hypotheses of the main theorem.
 
 ## Acceptance criterion
 
-The submission in `Solution.lean` has type `Fivefold.weak_fivefold : Fivefold.WeakFivefold`. The separate `Reference.lean` imports the frozen definitions and the case proofs, constructs a model directly from a bad point and applies trichotomy. Both use the same geometric lemmas. Comparator compares the two public declarations. The SHA-256 check protects the shared definition from drift relative to the pin. The mathematical correspondence above remains a question for readers.
+[Solution.lean](../Solution.lean) proves
+`Fivefold.weak_fivefold : Fivefold.WeakFivefold`. The full verifier checks the
+same name in three separate environments.
+
+- **Statement.** [PalomarChallenge.lean](../PalomarChallenge.lean) duplicates
+  the frozen definitions and appends the expected theorem with one deliberate
+  `sorry`. The verifier checks its exact text against the definitions and a
+  fixed suffix. This module imports only Mathlib and is isolated from the
+  solution. Its placeholder has no evidentiary value as a proof.
+- **Proof.** [The primary Comparator configuration](../comparator.json)
+  checks the solution against that independent statement with only
+  `propext`, `Classical.choice` and `Quot.sound` permitted. The solution
+  must have a complete proof free of `sorryAx`.
+- **Second assembly.** [Reference.lean](../Reference.lean) constructs a
+  model directly from a bad point and uses the trichotomy. The
+  [reference comparison](../comparator-reference.json) checks agreement
+  between this proof and the solution. Both use the same geometric lemmas.
+
+The two comparisons test formal agreement. Assessing whether the definitions
+capture the original conjecture remains a task for readers.
 
 ## Revision boundary
 

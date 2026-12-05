@@ -1,4 +1,8 @@
-import WeakFivefold.DimerAxial
+module
+
+public import WeakFivefold.DimerAxial
+
+@[expose] public section
 
 /-! The transverse and signed partner estimates for a visible long side.
 The last separation inequality concerning the two ends of an active

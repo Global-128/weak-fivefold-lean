@@ -1,4 +1,8 @@
-import WeakFivefold.ColumnShell
+module
+
+public import WeakFivefold.ColumnShell
+
+@[expose] public section
 
 /-! Rigidity of a possible matched shell on two-sided columns. -/
 noncomputable section

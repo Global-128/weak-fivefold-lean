@@ -1,8 +1,12 @@
-import WeakFivefold.Branches
-import WeakFivefold.Cycle
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import WeakFivefold.Branches
+public import WeakFivefold.Cycle
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 Metric realization of the coordinate equations of C4 and C7.

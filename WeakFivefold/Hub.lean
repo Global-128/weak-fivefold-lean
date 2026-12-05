@@ -1,5 +1,9 @@
-import WeakFivefold.Contact
-import WeakFivefold.ColumnShell
+module
+
+public import WeakFivefold.Contact
+public import WeakFivefold.ColumnShell
+
+@[expose] public section
 
 /-! A frame-independent description of an icosahedral center incident to
 a marked site. Three consecutive neighbors determine that center. -/
@@ -51,7 +55,7 @@ private theorem center_of_triple (hs : M.UnitSides) {b c : E} (hb : M.UnitSite b
   fin_cases i
   · simp [pairCenter,icoPole,ax.1]
   · simp [pairCenter,icoPole,ax.2]
-  · simp only [pairCenter,PiLp.smul_apply,PiLp.add_apply,PiLp.zero_apply,zero_add,smul_eq_mul]
+  · simp only [pairCenter,PiLp.smul_apply,zero_add,smul_eq_mul]
     change c 2 = (2:ℝ)⁻¹ * ((3 + 2*cos72)*b 2)
     apply mul_left_cancel₀ nb
     linarith only [d,M.contact_height_sq hs hb ab]

@@ -1,5 +1,9 @@
-import WeakFivefold.Cone
-import WeakFivefold.Star
+module
+
+public import WeakFivefold.Cone
+public import WeakFivefold.Star
+
+@[expose] public section
 
 /-! A reversed axial unit contact would rotate a visible neighbor into five
 points of the original unit shell. A hemisphere bit and a determinant bit
