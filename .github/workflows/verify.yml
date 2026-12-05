@@ -1,13 +1,14 @@
 name: Formal verification
 on:
   push:
+    branches: ['**']
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   library:
-    name: Checked library and axiom inventory
+    name: Lean, axiom inventory and sandboxed Comparator
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     steps:
@@ -36,10 +37,42 @@ jobs:
           python3 docs/check_map.py 2>&1 | tee verification/ci/map.log
           lake env lean docs/ExpandedTarget.lean 2>&1 | tee verification/ci/expanded.log
         shell: bash
-      - name: Check Comparator controls and the three-case reduction
+      - name: Audit all public axioms before starting the sandbox
+        run: |
+          python3 scripts/verify.py --out verification/ci-inventory
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r = json.loads(Path('verification/ci-inventory/result.json').read_text())
+          if not r['main_theorem_in_inventory'] or r['theorems_checked'] != 613:
+              raise SystemExit("Unexpected public inventory for this proof edition")
+          PY
+      - name: Check unprivileged user and network namespaces
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y bubblewrap
+          # Keep the default host policy. Only the root-owned copy of bwrap
+          # used by Lake gets an application-specific user namespace rule.
+          sandbox=/usr/bin/bwrap
+          probe() { "$sandbox" --ro-bind / / --unshare-user --unshare-net -- /usr/bin/true; }
+          if ! probe; then
+            test "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" = 1
+            sandbox=/opt/weak-fivefold-ci/bin/bwrap
+            sudo install -D -o root -g root -m 0755 /usr/bin/bwrap "$sandbox"
+            sudo apparmor_parser -r <<'PROFILE'
+          abi <abi/4.0>,
+          include <tunables/global>
+          profile fivefold-ci-bwrap /opt/weak-fivefold-ci/bin/bwrap flags=(unconfined) {
+            userns,
+          }
+          PROFILE
+          fi
+          probe
+          echo "COMPARATOR_BWRAP=$sandbox" >> "$GITHUB_ENV"
+          echo "Sandbox preflight passed with $sandbox as uid $(id -u)"
+        shell: bash
+      - name: Check Comparator controls and the three-case reduction
+        run: |
           python3 scripts/check_sandbox.py --out verification/ci-sandbox
           lake comparator --config=comparator-reduction.json 2>&1 | tee verification/ci/reduction.log
           lake comparator --config=comparator-column.json 2>&1 | tee verification/ci/column.log
