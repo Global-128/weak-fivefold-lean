@@ -1,9 +1,10 @@
 # Local fivefold symmetry in three-dimensional Delone sets
 
-**Public research draft 0.3.0 · 6 December 2026**
+**Public research draft 0.3.1 · 6 December 2026**
 
 [![Formal verification on main](https://github.com/Global-128/weak-fivefold-lean/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Global-128/weak-fivefold-lean/actions/workflows/verify.yml?query=branch%3Amain)
 
+[Global-128](https://github.com/Global-128) is the human project author and maintainer.
 AI assistants developed the argument, wrote the manuscript and formalized the proof.
 Independent human review of the mathematics and the translation into Lean is pending.
 [Provenance](CONTRIBUTIONS.md) · [Corrections and questions](https://github.com/Global-128/weak-fivefold-lean/issues) · [Edition history](CHANGELOG.md)
@@ -12,7 +13,7 @@ For a Delone set in Euclidean three-space, let R be its exact covering radius. S
 
 [English paper (PDF)](paper/weak-fivefold.pdf) · [Offline HTML](paper/weak-fivefold.html) · [Markdown](paper/weak-fivefold.md) · [Verification report](verification/REPORT.md)
 
-[Global-128](https://github.com/Global-128) initiated and organized the project, set its verification criteria and maintains the repository. The [priority investigation](PRIORITY.md) found no earlier proof in the sources searched. This finding is provisional. [Dolbilin’s 2024 survey](https://www.mathnet.ru/eng/tm4397) restates the question as Conjecture 7.1. Theorem 7.6 in that survey assumes congruence at 4R and excludes fivefold axes at 4R.
+Global-128 chose the problem, organized the work, set the verification criteria, made the publication decisions and accepts responsibility for this release. The [priority investigation](PRIORITY.md) found no earlier proof in the sources searched. This finding is provisional. [Dolbilin’s 2024 survey](https://www.mathnet.ru/eng/tm4397) restates the question as Conjecture 7.1. Theorem 7.6 in that survey assumes congruence at 4R and excludes fivefold axes at 4R.
 
 ## Formal result
 
@@ -31,7 +32,7 @@ A hypothetical bad point yields one marked model and a positive least off-axis d
 | Short edges on both rays | [Model.no_both_rays](WeakFivefold/BothRays.lean) | A least-height pentagon contradicts the local projection and cycle constraints. |
 | Isolated pairs | [Model.no_dimer](WeakFivefold/NoDimer.lean) | Reciprocity and a finite midpoint estimate force unit-sided rings, which are incompatible with a short partner. |
 
-The recorded local Linux build and sandboxed full verification both returned 0. The [axiom inventory](verification/v0.3.0/full/axioms.log) covers 613 public theorems and lemmas including the main result. Its dependencies are confined to `propext`, `Classical.choice` and `Quot.sound`. The [expanded statement](docs/ExpandedTarget.lean) also accepts the theorem directly. The [reference](Reference.lean) uses the same geometric library with a separate case analysis.
+The recorded v0.3.0 local Linux build and sandboxed full verification both returned 0. The Lean sources are unchanged in 0.3.1. The [axiom inventory](verification/v0.3.0/full/axioms.log) covers 613 public theorems and lemmas including the main result. Its dependencies are confined to `propext`, `Classical.choice` and `Quot.sound`. The [expanded statement](docs/ExpandedTarget.lean) also accepts the theorem directly. The [reference](Reference.lean) uses the same geometric library with a separate case analysis.
 
 [PalomarChallenge.lean](PalomarChallenge.lean) is an isolated copy of the definitions with a single question-only `sorry`. The verifier checks the copy and rejects imports from this file into the proofs. The solution and reference have no placeholders. Comparator checks the solution against both the isolated question and the separate reference.
 
@@ -81,14 +82,14 @@ A4 uses the sum of the two incident directions. C2 proves a covering bound by mo
 
 ## Cite and review this edition
 
-*Local fivefold symmetry in three-dimensional Delone sets*, weak-fivefold-lean project,
-public research draft 0.3.0 (6 December 2026). [Versioned deposit](https://github.com/Global-128/weak-fivefold-lean/tree/v0.3.0) · [BibTeX](CITATION.bib) · [Citation File Format](CITATION.cff) · [Formalization metadata](formalization.yaml).
+Global-128. *Local fivefold symmetry in three-dimensional Delone sets*,
+public research draft 0.3.1 (6 December 2026). [Versioned deposit](https://github.com/Global-128/weak-fivefold-lean/tree/v0.3.1) · [BibTeX](CITATION.bib) · [Citation File Format](CITATION.cff) · [Formalization metadata](formalization.yaml).
 
-The project name identifies the deposit. The original material in this edition is
-available under [Apache-2.0](LICENSE), subject to [third-party notices](NOTICE)
-and the [scope of the grant](RIGHTS.md). No human formalization author is claimed.
-The [Palomar readiness note](docs/PALOMAR.md) explains the remaining authorship
-requirement and the mechanical preflight. The project has not been submitted for registration.
+See [contributions](CONTRIBUTIONS.md) for the roles of the human author and AI assistants.
+The original material in this edition is available under [Apache-2.0](LICENSE),
+subject to [third-party notices](NOTICE) and the [scope of the grant](RIGHTS.md).
+[Palomar submission instructions](docs/PALOMAR.md) distinguish the mechanical
+preflight from registry review. This publication makes no claim of registration.
 
 For corrections, please identify the edition, the relevant page or declaration and any
 supporting reference in a [review issue](https://github.com/Global-128/weak-fivefold-lean/issues/new?template=review.md).

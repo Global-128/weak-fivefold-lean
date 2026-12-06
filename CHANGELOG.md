@@ -1,5 +1,11 @@
 # Publication history
 
+## 0.3.1 · 6 December 2026
+
+- Credit Global-128 as human project author and maintainer following explicit acceptance of responsibility. Describe the scope of this credit in the paper, citations, repository and formalization metadata. Retain full disclosure of AI-generated mathematics, code, manuscript and checks.
+- Update the manual preflight to PalomarSubmission e54accd and add [submission instructions](docs/PALOMAR.md). Publish an updated input manifest and check the author and maintainer fields together.
+- Keep the theorem, every Lean source file, all Comparator configurations and the dependency pins unchanged. Earlier release records retain their original credit.
+
 ## 0.3.0 · 6 December 2026
 
 - Release original project material under Apache-2.0 and preserve third-party notices. Identify Global-128 as initiator, organizer and maintainer. Record AI contributions and the human authorship limitation.

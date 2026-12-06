@@ -2,13 +2,13 @@
 
 **A proof of Dolbilin’s weak fivefold conjecture**
 
-**weak-fivefold-lean project** · Initiated and maintained by Global-128 · [Apache-2.0](https://github.com/Global-128/weak-fivefold-lean/blob/v0.3.0/LICENSE)
+**Global-128** · Project author and maintainer · [Apache-2.0](https://github.com/Global-128/weak-fivefold-lean/blob/v0.3.1/LICENSE)
 
-Public research draft 0.3.0 · 6 December 2026 · Lean 4 and Mathlib
+Public research draft 0.3.1 · 6 December 2026 · Lean 4 and Mathlib
 
 [github.com/Global-128/weak-fivefold-lean](https://github.com/Global-128/weak-fivefold-lean) · [Corrections and questions](https://github.com/Global-128/weak-fivefold-lean/issues)
 
-AI assistants developed the argument, wrote the manuscript and produced the Lean proof. Independent human review of the mathematics and the formal statement is pending.
+AI assistants developed the argument, wrote the Lean proof and manuscript, and ran the checks. Independent human review of the mathematics and the formal statement is pending.
 
 ## Abstract
 

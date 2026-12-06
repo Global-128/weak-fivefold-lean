@@ -1,17 +1,16 @@
 cff-version: 1.2.0
 message: >-
-  Cite the project and its version when referring to this research artifact.
-  The project name identifies the deposit. No individual mathematical
-  authorship or independent human review is asserted.
+  Cite Global-128 as project author and maintainer. AI assistants developed
+  the argument, manuscript and Lean formalization. See CONTRIBUTIONS.md.
 title: "Local fivefold symmetry in three-dimensional Delone sets"
 authors:
-  - name: "weak-fivefold-lean project"
+  - name: "Global-128"
 type: software
 license: Apache-2.0
-version: "0.3.0"
+version: "0.3.1"
 date-released: "2026-12-06"
 repository-code: "https://github.com/Global-128/weak-fivefold-lean"
-url: "https://github.com/Global-128/weak-fivefold-lean/tree/v0.3.0"
+url: "https://github.com/Global-128/weak-fivefold-lean/tree/v0.3.1"
 keywords:
   - Delone sets
   - discrete geometry

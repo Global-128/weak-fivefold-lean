@@ -36,9 +36,13 @@ check(edition, "Missing draft version and date")
 version, date = edition.groups()
 
 with pymupdf.open(paper / "weak-fivefold.pdf") as pdf:
-    check(pdf.metadata["author"] == "weak-fivefold-lean project" and
+    check(pdf.metadata["author"] == "Global-128" and
           pdf.metadata["subject"] == edition[0] + " Lean 4 and Mathlib · Apache-2.0",
           "Unexpected PDF attribution or edition metadata")
+    check('<meta name="author" content="Global-128">' in html and
+          "**Global-128** · Project author and maintainer" in source and
+          "Global-128 · Project author and maintainer" in normalized(pdf[0].get_text()),
+          "Inconsistent project author credit")
     toc = pdf.get_toc()
     check([(level, normalized(name)) for level, name, _ in toc] == headings,
           "PDF bookmarks differ from manuscript headings")
@@ -61,5 +65,5 @@ with pymupdf.open(paper / "weak-fivefold.pdf") as pdf:
     print(f"Draft {version}, {date}. {len(pdf)} pages, {len(toc)} bookmarks, {len(markers)} numbered items.")
     print(f"All {len(links)} distinct external link targets agree across Markdown, HTML and PDF.")
     print("A4 dimensions, dates, page numbers and extracted word bounds passed.")
-    print("PDF project credit and edition metadata passed. Offline HTML includes the KaTeX 0.16.22 MIT license.")
+    print("Global-128 project credit and edition metadata passed. Offline HTML includes the KaTeX 0.16.22 MIT license.")
     print(*records, sep="\n")

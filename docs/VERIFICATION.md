@@ -1,4 +1,4 @@
-# Verification guide · v0.3.0
+# Verification guide · v0.3.1
 
 The proof of `Fivefold.weak_fivefold` lives in [Solution.lean](../Solution.lean).
 The [judge module](../PalomarChallenge.lean) contains one deliberate `sorry`
@@ -6,7 +6,8 @@ for the expected declaration in a separate environment. The default build
 excludes that module. The solution, proof library and second proof assembly
 contain no placeholders. No proof module may import the judge.
 
-Keep the supplied [v0.3.0 receipts](../verification/v0.3.0/) separate from
+The [v0.3.1 manifest](../verification/v0.3.1/sources.sha256) pins this edition.
+The Lean files are unchanged from v0.3.0. Keep the supplied [v0.3.0 receipts](../verification/v0.3.0/) separate from
 reproduction logs. The earlier `certified`, `certified-full` and
 `certified-nanoda` directories describe the earlier file layout.
 
@@ -131,7 +132,7 @@ Both sandbox controls must report the expected verdicts. An exit code of 1 for t
 
 ## Publication metadata
 
-Run `python3 scripts/check_publication.py` with PyYAML and jsonschema installed. The script checks the pinned CFF 1.2.0 and formalization v0.4 schemas, citation, project links, Apache-2.0 license, maintainer attribution and the completeness and contents of the input manifest. This metadata check is separate from the proof. See the [paper tools](../paper/tools/README.md) for the independent PDF check.
+Run `python3 scripts/check_publication.py` with PyYAML and jsonschema installed. The script checks the pinned CFF 1.2.0 and formalization v0.4 schemas, citation, project links, Apache-2.0 license, author and maintainer attribution and the completeness and contents of the input manifest. This metadata check is separate from the proof. See the [paper tools](../paper/tools/README.md) for the independent PDF check.
 
 ## Manuscript checks
 

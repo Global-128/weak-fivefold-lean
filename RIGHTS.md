@@ -14,7 +14,7 @@ fonts, stylesheets, tool output and any embedded third-party components.
 See [NOTICE](NOTICE). The grant does not assert exclusive rights to mathematical
 facts or to material that may lack copyright protection.
 
-[Global-128](https://github.com/Global-128) initiated and maintains this deposit.
-The project name is its bibliographic label. See [contributions](CONTRIBUTIONS.md)
-for the role of AI and the limits of the authorship record.
+[Global-128](https://github.com/Global-128) is the human project author and maintainer.
+The [contribution record](CONTRIBUTIONS.md) describes the work of the author
+and the AI assistants who developed the argument, paper and Lean proof.
 Report corrections or rights issues through the [issue tracker](https://github.com/Global-128/weak-fivefold-lean/issues).

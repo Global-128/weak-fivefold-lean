@@ -2,13 +2,13 @@
 
 **A proof of Dolbilin’s weak fivefold conjecture**
 
-**weak-fivefold-lean project** · Initiated and maintained by Global-128 · [Apache-2.0](https://github.com/Global-128/weak-fivefold-lean/blob/v0.3.0/LICENSE)
+**Global-128** · Project author and maintainer · [Apache-2.0](https://github.com/Global-128/weak-fivefold-lean/blob/v0.3.1/LICENSE)
 
-Public research draft 0.3.0 · 6 December 2026 · Lean 4 and Mathlib
+Public research draft 0.3.1 · 6 December 2026 · Lean 4 and Mathlib
 
 [github.com/Global-128/weak-fivefold-lean](https://github.com/Global-128/weak-fivefold-lean) · [Corrections and questions](https://github.com/Global-128/weak-fivefold-lean/issues)
 
-AI assistants developed the argument, wrote the manuscript and produced the Lean proof. Independent human review of the mathematics and the formal statement is pending.
+AI assistants developed the argument, wrote the Lean proof and manuscript, and ran the checks. Independent human review of the mathematics and the formal statement is pending.
 
 ## Abstract
 
@@ -985,13 +985,13 @@ Dolbilin’s survey [6, §7] states the conjecture at radius $2R$ as Conjecture 
 
 The theorem `Fivefold.weak_fivefold` in `Solution.lean` proves the proposition fixed in `Challenge.lean`. The formal development keeps the positive length scale explicit. The divisions by this scale correspond to choosing unit length in A1. The formal argument also retains the two possible cyclic labels in each local coordinate frame.
 
-The [theorem map](https://github.com/Global-128/weak-fivefold-lean/blob/v0.3.0/docs/THEOREM_MAP.md) identifies the Lean lemmas for each numbered assertion. Comparator checks the solution against two targets. The standalone statement in `PalomarChallenge.lean` contains one `sorry` in place of a proof. The proof modules never import this template. The second target, `Reference.lean`, assembles the theorem separately from shared geometric lemmas. Independent human review of the argument and its [coordinate formulation](https://github.com/Global-128/weak-fivefold-lean/blob/v0.3.0/Challenge.lean) remains open.
+The [theorem map](https://github.com/Global-128/weak-fivefold-lean/blob/v0.3.1/docs/THEOREM_MAP.md) identifies the Lean lemmas for each numbered assertion. Comparator checks the solution against two targets. The standalone statement in `PalomarChallenge.lean` contains one `sorry` in place of a proof. The proof modules never import this template. The second target, `Reference.lean`, assembles the theorem separately from shared geometric lemmas. Independent human review of the argument and its [coordinate formulation](https://github.com/Global-128/weak-fivefold-lean/blob/v0.3.1/Challenge.lean) remains open.
 
 ## Contributions and revision history
 
-Global-128 initiated the project, selected the question, organized the work, set the verification criteria and maintains the repository. AI assistants developed the mathematical argument, wrote the Lean code and manuscript, and ran the recorded checks. Global-128 claims no authorship of the argument or code.
+Global-128 initiated the project, chose the research direction, organized the work, set the verification requirements and made the publication decisions. As project author and maintainer, Global-128 accepts responsibility for the published work. AI assistants developed the mathematical argument, wrote the Lean formalization and manuscript, and ran the recorded checks. Global-128 makes no claim to have personally derived the proof, written the Lean code or reviewed the mathematics.
 
-The [initial public version](https://github.com/Global-128/weak-fivefold-lean/tree/e943a4611ee1e547d742775ac86a2a30928d48bf) includes the revised arguments in A4, C2 and F1–F3. Version 0.3.0 adopts Lean’s module system and retains the theorem and Chapters A–G of version 0.2.0. The [literature search](https://github.com/Global-128/weak-fivefold-lean/blob/v0.3.0/PRIORITY.md) leaves priority open. This draft claims neither peer review nor Palomar registration.
+The [initial public version](https://github.com/Global-128/weak-fivefold-lean/tree/e943a4611ee1e547d742775ac86a2a30928d48bf) includes the revised arguments in A4, C2 and F1–F3. Version 0.3.0 adopted Lean’s module system and retained the theorem and Chapters A–G of version 0.2.0. Version 0.3.1 records the project author’s role and responsibility. The proof is unchanged. The [literature search](https://github.com/Global-128/weak-fivefold-lean/blob/v0.3.1/PRIORITY.md) leaves priority open. This draft claims neither peer review nor Palomar registration.
 
 ## References
 

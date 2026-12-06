@@ -84,7 +84,7 @@ def insert(m):
     i=int(m[1])
     return '<div class="eq">'+eq[i]+'</div>' if formula[i][1] else eq[i]
 body=re.sub('MATHPLACEHOLDER([0-9]+)TEX',insert,''.join(sections)).replace('<p><div class="eq">','<div class="eq">').replace('</div></p>','</div>')
-html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local fivefold symmetry in three-dimensional Delone sets</title>'+license_note+'<style>'+css+'</style><body><article><nav>'+''.join(nav)+'</nav>'+body+'</article></body></html>'
+html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="author" content="Global-128"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local fivefold symmetry in three-dimensional Delone sets</title>'+license_note+'<style>'+css+'</style><body><article><nav>'+''.join(nav)+'</nav>'+body+'</article></body></html>'
 (out/'weak-fivefold.html').write_text(html,encoding='utf8',newline='\n')
 (out/'weak-fivefold.md').write_text('\n\n'.join(source).replace(r'\[','$$').replace(r'\]','$$').replace(r'\(','$').replace(r'\)','$')+'\n',encoding='utf8',newline='\n')
 print('formulas',len(formula))
@@ -105,7 +105,7 @@ with sync_playwright() as pw:
     doc=pymupdf.open(stream=raw,filetype='pdf')
     doc.set_toc(toc)
     edition=re.search(r'^Public research draft .+$',source[0],re.M).group()
-    doc.set_metadata({**doc.metadata,'author':'weak-fivefold-lean project',
+    doc.set_metadata({**doc.metadata,'author':'Global-128',
                       'subject':edition+' · Apache-2.0'})
     doc.save(out/'weak-fivefold.pdf',garbage=3,deflate=True)
     doc.close()

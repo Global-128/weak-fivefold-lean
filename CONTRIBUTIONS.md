@@ -1,12 +1,15 @@
 # Credits, research process and responsibility
 
-**Project attribution:** weak-fivefold-lean project
+**Human project author and maintainer** — [Global-128](https://github.com/Global-128)
 
-**Initiator and repository maintainer:** [Global-128](https://github.com/Global-128)
+Global-128 is the public handle of the individual who directed this project and
+accepts responsibility for this release, its attribution and subsequent corrections.
+The author approved this credit for edition 0.3.1. Earlier deposits used the project
+name as a citation label. Their archived attribution remains unchanged.
 
 | Role | Recorded contribution |
 |---|---|
-| Global-128 | Selected the research direction, organized the project, set the acceptance criteria, requested revision against the Lean proof and maintains the public deposit. |
+| Global-128 | Selected the research direction, organized the project, set the acceptance criteria, required revision against the Lean proof, chose the license, decided what to publish and maintains the public deposit. |
 | AI assistants and cooperating agents | Developed the candidate argument, wrote the English text and Lean code, designed and executed the verification, compared the arguments, ported the modules and prepared the releases. |
 | Nikolay Dolbilin | Proposed the conjecture studied here. No contribution to or endorsement of this solution is implied. |
 
@@ -15,12 +18,12 @@ executable comparisons and reproducible checks. The isolated Palomar question
 is the sole authorized exception for a statement without a proof. No proof
 module imports that file.
 
-No human is credited with devising the mathematics or writing the formalization
-on the evidence available. The project name in the citation files is a deposit
-label. Repository ownership, maintenance, commit attribution and the selection
-of verification criteria do not establish personal mathematical authorship.
-There is no documented independent human verification, journal peer review
-or formalization authorship qualifying for Palomar's human-author field.
+The authorship credit records direction of the project and responsibility for
+the release. AI assistants supplied the mathematical argument, formal statement,
+proofs, manuscript and verification work. We make no claim that the project
+author personally derived the proof, wrote Lean, reran the checks or performed
+a line-by-line review. Independent human mathematical review and journal peer
+review remain open.
 
 ## How the result was produced
 

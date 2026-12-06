@@ -54,8 +54,13 @@ def main():
     require(hashlib.sha256((ROOT / "LICENSE").read_bytes()).hexdigest() ==
             "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
             "Apache-2.0 text changed")
-    require(spec["project"]["responsible_maintainers"] == ["Global-128"],
-            "Review maintainer attribution")
+    require(spec["project"]["authors"] == spec["project"]["responsible_maintainers"]
+            == ["Global-128"], "Review author and maintainer attribution")
+    require(cff["authors"] == [{"name": "Global-128"}] and
+            "author       = {{Global-128}}" in read("CITATION.bib") and
+            "Global-128" in read("paper/Front.md"), "Publication credit mismatch")
+    require(cff["version"] == "0.3.1" and 'version = "0.3.1"' in read("lakefile.toml"),
+            "Publication edition mismatch")
     for key, name in spec["alignment"].items():
         if key not in {"namespace", "statements"}:
             require((ROOT / name).is_file(), f"Missing alignment file for {key}")
@@ -67,7 +72,7 @@ def main():
     require("theorem " + result["declaration"] + " :" in read(result["file"]), "Declaration missing")
     require(set(result["axioms"]) == set(config["permitted_axioms"]) ==
             set(spec["status"]["axioms"]), "Inconsistent axiom metadata")
-    rows = read("verification/v0.3.0/sources.sha256").splitlines()
+    rows = read("verification/v0.3.1/sources.sha256").splitlines()
     expected = {p.relative_to(ROOT).as_posix() for pattern in [
         "*.lean", "WeakFivefold/**/*.lean", "docs/*.lean", "scripts/*.py", "docs/*.py",
         "comparator*.json", "lean-toolchain", "lake-manifest.json", "lakefile.toml"
